@@ -13,6 +13,8 @@ import {
   mobileRequestConnect,
   mobileRequestDisconnect,
 } from "@/lib/mobile-bridge";
+import { CherryWalletAdapterName, withTransactionLabel } from "@cherrydotfun/miniapp-sdk/solana";
+import { cherryLabelFor, withCherryReference } from "@/lib/cherry/transactions";
 
 export interface UnifiedWalletState {
   publicKey: PublicKey | null;
@@ -67,6 +69,10 @@ export function UnifiedWalletProvider({ children }: { children: React.ReactNode 
     async (tx: Transaction, conn: Connection) => {
       if (mobile) {
         return mobileSendTransaction(tx);
+      }
+      if (browserWallet.wallet?.adapter.name === CherryWalletAdapterName) {
+        const labelled = withCherryReference(tx);
+        return withTransactionLabel(cherryLabelFor(labelled), () => browserWallet.sendTransaction(labelled, conn));
       }
       return browserWallet.sendTransaction(tx, conn);
     },

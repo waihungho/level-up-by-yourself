@@ -4,6 +4,7 @@ import { WalletReadyState } from "@solana/wallet-adapter-base";
 import { useWallet } from "@solana/wallet-adapter-react";
 import { useUnifiedWallet } from "@/hooks/useUnifiedWallet";
 import { useWalletModal } from "@solana/wallet-adapter-react-ui";
+import { useIsCherryHost } from "@/hooks/useIsCherryHost";
 import { hasInjectedWallet, isIosDevice, phantomBrowseUrl, solflareBrowseUrl } from "@/lib/wallet-deeplinks";
 
 const noSubscribe = () => () => {};
@@ -31,7 +32,18 @@ function useIosWalletLinks(enabled: boolean) {
 export function WalletConnectButton() {
   const { publicKey, connected, disconnect, connect, isMobile } = useUnifiedWallet();
   const { setVisible } = useWalletModal();
-  const iosLinks = useIosWalletLinks(!isMobile && !connected);
+  const cherry = useIsCherryHost();
+  const iosLinks = useIosWalletLinks(!cherry && !isMobile && !connected);
+
+  // Inside Cherry the wallet connects by itself: no connect or disconnect buttons (Cherry policy).
+  if (cherry) {
+    const addr = connected && publicKey ? publicKey.toBase58() : null;
+    return (
+      <span className="text-sm font-mono text-gray-400">
+        {addr ? `${addr.slice(0, 4)}...${addr.slice(-4)}` : "Signing in with Cherry..."}
+      </span>
+    );
+  }
 
   if (connected && publicKey) {
     const addr = publicKey.toBase58();
