@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useGame } from "@/components/GameProvider";
 import { WalletConnectButton } from "@/components/WalletConnectButton";
 import Link from "next/link";
+import { CherryLegalLinks } from "@/components/CherryLegalLinks";
 
 export default function Home() {
   const { player } = useGame();
@@ -47,6 +48,7 @@ export default function Home() {
           Enter Game →
         </Link>
       )}
+      <CherryLegalLinks />
     </main>
   );
 }

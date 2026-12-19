@@ -16,6 +16,7 @@ import { WhatsNewBanner } from "@/components/WhatsNewBanner";
 import { EventBanner } from "@/components/EventBanner";
 import { GemChip } from "@/components/GemChip";
 import { checkInOncePerDay } from "@/lib/pass/checkin-client";
+import { CherryLegalLinks } from "@/components/CherryLegalLinks";
 
 const DONATION_SOL = 0.05;
 
@@ -194,6 +195,7 @@ export default function Dashboard() {
           )}
         </div>
       )}
+      <CherryLegalLinks />
     </main>
   );
 }
