@@ -118,7 +118,8 @@ export function SquadBattle({ sessionId, initialState, attackers, defenders, wal
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-4 items-end">
+      {/* Squad fights line both fighters up from the top (the left column has an extra FOCUS row); the taller raid boss keeps standing on the same ground line. */}
+      <div className={`grid grid-cols-2 gap-4 ${raid ? "items-end" : "items-start"}`}>
         <FighterColumn agent={meAgent} hp={display?.attacker ?? shown.hp} maxHp={shown.maxHp} damage={hit?.attackerDamage} size={64}>
           <FocusPips focus={A.focus} />
           {A.members.length > 1 && <p className="font-mono text-[11px] text-emerald-300">{synergyLabel(A.synergy)}</p>}

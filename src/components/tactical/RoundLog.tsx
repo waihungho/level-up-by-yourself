@@ -7,11 +7,13 @@ interface RoundLogProps {
 }
 
 function describe(r: TacticalRound, me: string): string {
-  if (r.playerAction === "stunned") return `${me} is stunned`;
+  // The squad log says "You"; the duel log uses the agent's name.
+  const you = me === "You";
+  if (r.playerAction === "stunned") return `${me} ${you ? "are" : "is"} stunned`;
   if (r.playerAction === "swap") return r.special ? `Tag! ${r.special}` : "Swapped in";
-  if (r.playerAction === "guard") return `${me} guards`;
-  if (r.playerAction === "special") return `${me} uses ${r.special}`;
-  return `${me} strikes ${r.actionCategory}`;
+  if (r.playerAction === "guard") return `${me} ${you ? "guard" : "guards"}`;
+  if (r.playerAction === "special") return `${me} ${you ? "use" : "uses"} ${r.special}`;
+  return `${me} ${you ? "strike" : "strikes"} ${r.actionCategory}`;
 }
 
 export function RoundLog({ rounds, attackerName, defenderName }: RoundLogProps) {
