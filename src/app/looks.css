@@ -355,6 +355,21 @@ html[data-look="c"] .lu-progress {
   75% { transform: translate(6px, 8px); opacity: 1; }
 }
 
+@keyframes lu-burst {
+  0% { transform: translate(0, 0) scale(0.4) rotate(0deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); opacity: 0; }
+}
+.lu-burst > i {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  opacity: 0;
+  animation: lu-burst 0.7s cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+
 .lu-pop { animation: lu-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
 .lu-rise { animation: lu-rise 0.9s ease-out both; }
 .lu-enter { animation: lu-enter 0.35s ease-out both; }
@@ -382,6 +397,7 @@ html[data-look="c"] .lu-progress {
 
 @media (prefers-reduced-motion: reduce) {
   .lu-scene *,
+  .lu-burst > i,
   .lu-pop,
   .lu-rise,
   .lu-enter,

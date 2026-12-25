@@ -12,6 +12,7 @@ import { EventBanner } from "@/components/EventBanner";
 import { GemChip } from "@/components/GemChip";
 import { CherryLegalLinks } from "@/components/CherryLegalLinks";
 import { Icon, type IconName } from "@/components/ui/Icon";
+import { Burst } from "@/components/ui/Burst";
 import { DAILY_TASKS } from "@/lib/constants";
 import { isShiny } from "@/lib/shiny";
 import type { Look } from "@/lib/look";
@@ -66,12 +67,15 @@ function DailyTaskList() {
                 className="relative w-full flex items-center gap-3 min-h-[56px] px-3 py-2 text-left bg-lu-surface-2 active:enabled:scale-[0.98] transition-transform"
                 style={{ borderRadius: "var(--lu-radius-btn)", touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
               >
-                <span
-                  className={`grid place-items-center shrink-0 w-7 h-7 rounded-full ${
-                    done ? "bg-lu-good text-lu-bg lu-pop" : "border-2 border-lu-dim"
-                  } ${busy ? "animate-pulse" : ""}`}
-                >
-                  {done && <Icon name="check" size={18} />}
+                <span className="relative shrink-0">
+                  <span
+                    className={`grid place-items-center w-7 h-7 rounded-full ${
+                      done ? "bg-lu-good text-lu-bg lu-pop" : "border-2 border-lu-dim"
+                    } ${busy ? "animate-pulse" : ""}`}
+                  >
+                    {done && <Icon name="check" size={18} />}
+                  </span>
+                  {done && celebrating === task.name && <Burst />}
                 </span>
                 <span className="flex-1 min-w-0">
                   <span className={`block font-bold text-[15px] leading-tight ${done ? "text-lu-dim line-through decoration-1" : ""}`}>{task.name}</span>
