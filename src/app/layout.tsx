@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Baloo_2, Fredoka, Geist, Geist_Mono, Nunito, Pixelify_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { WalletProvider } from "@/components/WalletProvider";
 import { UnifiedWalletProvider } from "@/hooks/useUnifiedWallet";
@@ -17,12 +18,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// TEMPORARY: fonts of the three candidate looks (all SIL Open Font License, served by the game
-// itself). None is preloaded, so today's look downloads nothing new. Keep only the winner's.
-const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], weight: ["400", "700", "800"], preload: false });
-const fredoka = Fredoka({ variable: "--font-fredoka", subsets: ["latin"], weight: ["500", "600"], preload: false });
-const baloo = Baloo_2({ variable: "--font-baloo", subsets: ["latin"], weight: ["600", "700"], preload: false });
-const pixelify = Pixelify_Sans({ variable: "--font-pixelify", subsets: ["latin"], weight: ["500", "600", "700"], preload: false });
+// TEMPORARY: fonts of the three candidate looks (SIL Open Font License, files in src/fonts,
+// served by the game itself). None is preloaded, so today's look downloads nothing new.
+// Keep only the winner's.
+const nunito = localFont({ src: "../fonts/nunito-latin.woff2", variable: "--font-nunito", weight: "400 900", preload: false });
+const fredoka = localFont({ src: "../fonts/fredoka-latin.woff2", variable: "--font-fredoka", weight: "400 700", preload: false });
+const baloo = localFont({ src: "../fonts/baloo2-latin.woff2", variable: "--font-baloo", weight: "400 800", preload: false });
+const pixelify = localFont({ src: "../fonts/pixelify-sans-latin.woff2", variable: "--font-pixelify", weight: "400 700", preload: false });
 
 export const metadata: Metadata = {
   title: "Level Up By Yourself",
