@@ -1,4 +1,5 @@
 "use client";
+import { Burst } from "@/components/ui/Burst";
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { PixelSprite } from "@/components/PixelSprite";
@@ -95,7 +96,8 @@ export function SquadArena({ walletAddress, onAgentsChanged }: { walletAddress: 
         />
         {result && (
           <div className="space-y-2 animate-fadeIn">
-            <div className={`text-center py-3 rounded-lg font-mono font-bold text-lg ${won ? "bg-green-900/30 text-green-400" : "bg-red-900/20 text-red-400"}`}>
+            <div className={`relative text-center py-3 rounded-lg font-mono font-bold text-lg ${won ? "lu-pop bg-green-900/30 text-green-400" : "bg-red-900/20 text-red-400"}`}>
+              {won && <Burst />}
               {won ? "Squad Victory! ⚔" : "Squad Defeat"}
               {typeof result.ratingDelta === "number" && (
                 <span className="block text-xs font-normal mt-1">

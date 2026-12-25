@@ -1,4 +1,5 @@
 "use client";
+import { Burst } from "@/components/ui/Burst";
 import { BackLink } from "@/components/ui/BackLink";
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -318,11 +319,12 @@ export default function BattlePage() {
 
         {pvpBattleLog && (
           <div className="mt-3 space-y-3">
-            <div className={`text-center py-3 rounded-lg font-mono font-bold text-lg ${
+            <div className={`relative text-center py-3 rounded-lg font-mono font-bold text-lg ${
               didWin
-                ? "bg-green-900/30 border border-green-700/40 text-green-400"
+                ? "lu-pop bg-green-900/30 border border-green-700/40 text-green-400"
                 : "bg-red-900/20 border border-red-800/30 text-red-400"
             }`}>
+              {didWin && <Burst />}
               {didWin ? "Victory! ⚔" : "Defeat"}
             </div>
 

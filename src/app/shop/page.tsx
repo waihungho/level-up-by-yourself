@@ -52,7 +52,7 @@ export default function ShopPage() {
       </div>
       <p className="font-mono text-[11px] text-gray-500">
         Gems are in-game points, bought with SOL. Gear upgrades are on each{" "}
-        <Link href="/agents" className="underline">
+        <Link href="/agents" className="underline inline-block py-[16px] -my-[16px]">
           agent&apos;s page
         </Link>
         .

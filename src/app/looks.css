@@ -100,6 +100,9 @@ main select,
 main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
   min-height: 44px;
 }
+main button {
+  min-width: 44px;
+}
 main a[class*="bg-"][class*="py-"] {
   display: inline-flex;
   align-items: center;
