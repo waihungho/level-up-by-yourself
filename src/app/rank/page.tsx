@@ -296,20 +296,19 @@ export default function RankPage() {
                     />
                   </div>
 
-                  {/* Info: name and tags, then wallet and best skill */}
+                  {/* Info: name; era and wallet; best skill. Nothing is cut at phone width. */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span className={`text-[15px] font-bold truncate ${nameColorClass(cosmetics[agent.id]?.namecolor) || "text-white"}`}>
                         {agent.name}
                       </span>
-                      <RoleTag role={agent.role} className="shrink-0" />
                       {isOwn && <span className="lu-tag tone-sun shrink-0">YOU</span>}
                     </div>
-                    <div className="flex items-center gap-1.5 mt-1 text-[12px] whitespace-nowrap min-w-0">
+                    <div className="flex items-center gap-1.5 mt-1 text-[12px] whitespace-nowrap">
+                      <RoleTag role={agent.role} className="shrink-0" />
                       <span className="text-gray-500">{shortWallet(agent.playerId)}</span>
-                      <span className="text-gray-600" aria-hidden="true">·</span>
-                      <span className={`truncate ${CATEGORY_COLORS[topCategory]}`}>Best: {topCategory}</span>
                     </div>
+                    <div className={`mt-1 text-[12px] ${CATEGORY_COLORS[topCategory]}`}>Best: {topCategory}</div>
                     {titles[agent.playerId] && (
                       <span className="inline-block mt-1 text-[11px] px-1 rounded bg-yellow-900/40 text-yellow-300 border border-yellow-700/50">
                         {titleLabel(titles[agent.playerId])}

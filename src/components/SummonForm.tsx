@@ -213,13 +213,13 @@ export function SummonForm({ free = false }: { free?: boolean }) {
               key={opt.value}
               type="button"
               onClick={() => { setRole(opt.value); setRoleTitle(""); }}
-              className={`px-2 py-3 rounded border text-center text-sm transition-colors truncate ${
+              className={`flex flex-col items-center px-1 py-3 rounded border text-center text-sm transition-colors ${
                 role === opt.value
                   ? "border-cyan-500 bg-cyan-500/10 text-cyan-400"
                   : "border-gray-700 bg-gray-900 text-gray-400 hover:border-gray-500"
               }`}
             >
-              <span className="text-2xl mb-1">{opt.icon}</span>
+              <span className="text-2xl mb-1" aria-hidden="true">{opt.icon}</span>
               {opt.label}
             </button>
           ))}

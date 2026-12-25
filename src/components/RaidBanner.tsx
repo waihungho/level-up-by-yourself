@@ -46,7 +46,8 @@ export function RaidBanner() {
     );
   }
 
-  const hp = boss.hpRemaining / boss.maxHp;
+  // Share of health left, kept inside 0..1 for the bar.
+  const hp = boss.maxHp > 0 ? Math.min(1, Math.max(0, boss.hpRemaining / boss.maxHp)) : 0;
   return (
     <Link href="/raid" className="lu-card lu-enter flex items-center gap-3 mb-4 active:scale-[0.98] transition-transform">
       <span className="lu-badge tone-coral">
