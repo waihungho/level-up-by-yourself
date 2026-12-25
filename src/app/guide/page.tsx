@@ -1,4 +1,5 @@
 "use client";
+import { BackLink } from "@/components/ui/BackLink";
 import Link from "next/link";
 import { EVOLUTION_BONUS, EVOLVE_AT, SIGNATURE_AT, SIGNATURE_MULT } from "@/lib/evolution";
 import { LIFE_DAILY_CAP, SESSIONS } from "@/lib/life/catalog";
@@ -48,9 +49,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
 export default function GuidePage() {
   return (
     <main className="min-h-screen bg-gray-950 text-white p-6 pb-32 max-w-2xl mx-auto">
-      <Link href="/dashboard" className="text-sm text-gray-500 font-mono hover:text-gray-400 mb-6 block">
-        &larr; Back to dashboard
-      </Link>
+      <BackLink href="/dashboard" className="mb-6">Home</BackLink>
 
       <h1 className="text-3xl font-mono font-bold mb-2">How to Play</h1>
       <p className="text-gray-400 font-mono mb-8">Everything you need to know about Level Up By Yourself.</p>

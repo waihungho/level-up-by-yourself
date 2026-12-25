@@ -1,4 +1,5 @@
 "use client";
+import { Loading } from "@/components/ui/Loading";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useGame } from "@/components/GameProvider";
@@ -119,7 +120,7 @@ export default function RankPage() {
         Rankings
       </h1>
       {loadingData ? (
-        <p className="text-center font-mono text-sm text-gray-500 mb-6">Loading...</p>
+        <Loading label="Counting scores" />
       ) : (
         <div className="flex justify-center gap-6 mb-6">
           <div className="text-center">

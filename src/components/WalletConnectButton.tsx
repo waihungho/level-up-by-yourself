@@ -53,7 +53,7 @@ export function WalletConnectButton() {
         <span className="text-sm font-mono text-gray-400">{short}</span>
         <button
           onClick={disconnect}
-          className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-mono text-sm rounded transition-colors"
+          className="lu-btn"
         >
           Disconnect
         </button>
@@ -67,13 +67,13 @@ export function WalletConnectButton() {
       <div className="flex flex-col items-center gap-3">
         <a
           href={iosLinks.phantom}
-          className="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-mono text-lg rounded transition-colors"
+          className="lu-btn lu-btn-primary text-[18px] px-7"
         >
           Open in Phantom
         </a>
         <a
           href={iosLinks.solflare}
-          className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white font-mono text-sm rounded transition-colors"
+          className="lu-btn"
         >
           Open in Solflare
         </a>
@@ -87,7 +87,7 @@ export function WalletConnectButton() {
   return (
     <button
       onClick={() => (isMobile ? connect() : setVisible(true))}
-      className="px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-mono text-lg rounded transition-colors"
+      className="lu-btn lu-btn-primary text-[18px] px-7"
     >
       Connect Wallet
     </button>

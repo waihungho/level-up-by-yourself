@@ -152,8 +152,6 @@ export default function Dashboard() {
 
   return (
     <main className="lu-page">
-      <div className="lu-backdrop" aria-hidden="true" />
-
       <header className="flex items-center gap-2 mb-4">
         <div className="flex-1 min-w-0">
           <h1 className="lu-display text-[22px] truncate">Level Up</h1>

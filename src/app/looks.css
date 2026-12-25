@@ -68,9 +68,52 @@
 }
 
 body {
-  background: var(--lu-bg);
+  background: var(--lu-bg) var(--lu-bg-image) no-repeat;
   color: var(--lu-ink);
   font-family: var(--lu-font-body);
+}
+
+/*
+ * Screens written before the lu-* pieces (Tailwind classes straight in the markup) are
+ * carried into the look here, by the classes they all share.
+ */
+/* The page itself is see-through, so the body's sky shows on every screen. */
+main.bg-gray-950 {
+  background-color: transparent;
+}
+/* Their boxes become arcade cards: 2px line, hard shadow. */
+main > .bg-gray-900.border,
+main > div > .bg-gray-900.border,
+main > section.border,
+main > a.bg-gray-900.border,
+main > div > a.bg-gray-900.border {
+  border-width: var(--lu-border-w);
+  border-color: var(--lu-line);
+  box-shadow: var(--lu-card-shadow);
+}
+/* Anything that is pressed is at least 44px tall, and filled buttons get the arcade lip. */
+main button,
+main a[class*="bg-"][class*="py-"],
+main select,
+main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  min-height: 44px;
+}
+main a[class*="bg-"][class*="py-"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+main a[class*="bg-"][class*="py-"].block,
+main a[class*="bg-"][class*="py-"].w-full {
+  display: flex;
+}
+main button[class*="bg-purple-6"],
+main button[class*="bg-gradient"],
+main a[class*="bg-purple-6"][class*="py-"],
+main a[class*="bg-green-6"][class*="py-"] {
+  box-shadow: 0 3px 0 var(--lu-btn-lip);
+  font-family: var(--lu-font-display);
+  font-weight: var(--lu-display-weight);
 }
 
 /* Titles in the pixel face, everywhere. */
@@ -102,16 +145,6 @@ main a[class*="bg-"]:active {
   font-family: var(--lu-font-body);
   font-size: 15px;
   line-height: 1.4;
-}
-
-/* Full-width backdrop behind the centred column (the column itself stays 42rem). */
-.lu-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: var(--lu-bg);
-  background-image: var(--lu-bg-image);
-  background-repeat: no-repeat;
 }
 
 .lu-display {
@@ -219,6 +252,18 @@ main a[class*="bg-"]:active {
   background: var(--tone, var(--lu-accent));
 }
 
+/* A small coloured label (role, tier). */
+.lu-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  border-radius: 2px;
+  color: var(--tone-ink, var(--lu-accent-ink));
+  background: var(--tone, var(--lu-accent));
+}
+
 /* Tones for icon badges: one hue per destination. */
 .tone-amber { --tone: #ffb547; --tone-ink: #3a2206; }
 .tone-coral { --tone: #ff8a7a; --tone-ink: #3d0f08; }
@@ -317,6 +362,7 @@ main a[class*="bg-"]:active {
 .sc-blink { animation: lu-twinkle 2.4s steps(2, jump-none) infinite; }
 .sc-float-step { animation: lu-float 2s steps(3, jump-none) infinite; }
 
+.lu-idle { display: block; animation: lu-step 1.4s steps(2, jump-none) infinite; }
 .lu-walk { animation: lu-step 0.36s steps(2, jump-none) infinite; }
 .lu-hop { animation: lu-hop 0.5s ease-out; }
 
@@ -334,6 +380,7 @@ main a[class*="bg-"]:active {
   .lu-rise,
   .lu-enter,
   .lu-walk,
+  .lu-idle,
   .lu-hop {
     animation: none !important;
   }

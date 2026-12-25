@@ -1,4 +1,6 @@
 "use client";
+import { Loading } from "@/components/ui/Loading";
+import { BackLink } from "@/components/ui/BackLink";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useGame } from "@/components/GameProvider";
@@ -87,7 +89,7 @@ export default function AgentDetailPage() {
   if (loading || loadingAgent) {
     return (
       <main className="min-h-screen bg-gray-950 text-white flex items-center justify-center">
-        <span className="font-mono text-gray-400">Loading...</span>
+        <Loading label="Loading agent" />
       </main>
     );
   }
@@ -96,7 +98,7 @@ export default function AgentDetailPage() {
     return (
       <main className="min-h-screen bg-gray-950 text-white flex flex-col items-center justify-center">
         <p className="font-mono text-gray-400 mb-4">Agent not found.</p>
-        <Link href="/agents" className="text-purple-400 font-mono">&larr; Back to agents</Link>
+        <BackLink href="/agents">Agents</BackLink>
       </main>
     );
   }
@@ -104,9 +106,7 @@ export default function AgentDetailPage() {
   return (
     <main className="min-h-screen bg-gray-950 text-white p-6 pb-32 max-w-2xl mx-auto">
       <div className="flex items-center justify-between mb-4">
-        <Link href="/agents" className="text-sm text-gray-500 font-mono hover:text-gray-400">
-          &larr; Back to agents
-        </Link>
+        <BackLink href="/agents">Agents</BackLink>
         <GemChip />
       </div>
 

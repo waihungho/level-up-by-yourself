@@ -1,4 +1,5 @@
 "use client";
+import { BackLink } from "@/components/ui/BackLink";
 import { useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { useGame } from "@/components/GameProvider";
@@ -509,12 +510,7 @@ export default function BattlePage() {
             <p className="text-gray-500 font-mono mb-4">
               You need at least 2 agents to train.
             </p>
-            <Link
-              href="/agents"
-              className="text-purple-400 hover:text-purple-300 font-mono"
-            >
-              &larr; Back to agents
-            </Link>
+            <BackLink href="/agents">Agents</BackLink>
           </div>
         ) : (
           <>

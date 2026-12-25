@@ -6,6 +6,7 @@ import { getAgentsWithDimensions } from "@/lib/db";
 import type { AgentDimension } from "@/lib/types";
 import { DIMENSIONS } from "@/lib/constants";
 import Link from "next/link";
+import { Icon } from "@/components/ui/Icon";
 import { useRouter } from "next/navigation";
 
 function getTotalAbility(dims: AgentDimension[] | undefined): number {
@@ -36,11 +37,12 @@ export default function AgentsPage() {
   if (loading || !player) return null;
 
   return (
-    <main className="min-h-screen bg-gray-950 text-white p-6 pb-32 max-w-2xl mx-auto">
+    <main className="lu-page">
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-mono font-bold">Your Agents</h1>
-        <Link href="/summon" className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white font-mono text-sm rounded transition-colors">
-          + Summon
+        <h1 className="text-2xl font-bold">Your Agents</h1>
+        <Link href="/summon" className="lu-btn lu-btn-primary">
+          <Icon name="summon" size={18} />
+          Summon
         </Link>
       </div>
 
@@ -49,14 +51,16 @@ export default function AgentsPage() {
       </div>
 
       {agents.length === 0 ? (
-        <div className="text-center py-12">
-          <p className="text-gray-500 font-mono mb-4">No agents yet.</p>
-          <Link href="/summon" className="text-purple-400 hover:text-purple-300 font-mono">
-            Summon your first agent →
+        <div className="lu-card text-center py-10">
+          <p className="lu-display text-[18px] mb-1">No agents yet</p>
+          <p className="text-lu-dim text-[14px] mb-5">Your first one is waiting to be summoned.</p>
+          <Link href="/summon" className="lu-btn lu-btn-primary">
+            <Icon name="summon" size={18} />
+            Summon your first agent
           </Link>
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-3">
           {[...agents]
             .sort((a, b) => getTotalAbility(agentDimensions[b.id]) - getTotalAbility(agentDimensions[a.id]))
             .map((agent) => (

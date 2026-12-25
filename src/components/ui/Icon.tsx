@@ -22,6 +22,7 @@ export type IconName =
   | "heart"
   | "star"
   | "chevron"
+  | "back"
   | "close";
 
 const PATHS: Record<IconName, ReactNode> = {
@@ -110,6 +111,7 @@ const PATHS: Record<IconName, ReactNode> = {
   heart: <path d="M12 20C5 15 3 11.500 3 8.500a4.500 4.500 0 0 1 9-1.500 4.500 4.500 0 0 1 9 1.500c0 3-2 6.500-9 11.500z" />,
   star: <path d="M12 3l2.700 5.700 6.300.800-4.600 4.400 1.200 6.300L12 17.200l-5.600 3 1.200-6.300L3 9.500l6.300-.800z" />,
   chevron: <path d="M9 6l6 6-6 6" />,
+  back: <path d="M15 6l-6 6 6 6" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
 };
 

@@ -1,4 +1,5 @@
 "use client";
+import { BackLink } from "@/components/ui/BackLink";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -72,9 +73,7 @@ export default function SquadBuilderPage() {
 
   return (
     <main className="min-h-screen bg-gray-950 text-white p-6 pb-32 max-w-2xl mx-auto">
-      <Link href="/battle" className="text-sm text-gray-500 font-mono hover:text-gray-400 mb-4 block">
-        &larr; Back to battle
-      </Link>
+      <BackLink href="/battle" className="mb-4">Battle</BackLink>
       <h1 className="text-2xl font-mono font-bold mb-1 text-center">Squad Builder</h1>
       <p className="font-mono text-xs text-gray-500 text-center mb-6">Pick 3 agents. Order matters: the Lead fights first.</p>
 
