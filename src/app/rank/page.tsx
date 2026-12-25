@@ -296,7 +296,7 @@ export default function RankPage() {
                     />
                   </div>
 
-                  {/* Info: name; era and wallet; best skill. Nothing is cut at phone width. */}
+                  {/* Info: name; era; best skill. The wallet sits under the score. Nothing is cut at phone width. */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <span className={`text-[15px] font-bold truncate ${nameColorClass(cosmetics[agent.id]?.namecolor) || "text-white"}`}>
@@ -304,9 +304,8 @@ export default function RankPage() {
                       </span>
                       {isOwn && <span className="lu-tag tone-sun shrink-0">YOU</span>}
                     </div>
-                    <div className="flex items-center gap-1.5 mt-1 text-[12px] whitespace-nowrap">
-                      <RoleTag role={agent.role} className="shrink-0" />
-                      <span className="text-gray-500">{shortWallet(agent.playerId)}</span>
+                    <div className="mt-1">
+                      <RoleTag role={agent.role} />
                     </div>
                     <div className={`mt-1 text-[12px] ${CATEGORY_COLORS[topCategory]}`}>Best: {topCategory}</div>
                     {titles[agent.playerId] && (
@@ -321,6 +320,7 @@ export default function RankPage() {
                     <div className="font-bold text-white text-[16px] leading-tight whitespace-nowrap">
                       {Math.round(agent.totalAbility)} <span className="text-[11px] font-normal text-gray-500">AP</span>
                     </div>
+                    <div className="text-[11px] text-gray-500 whitespace-nowrap mt-0.5">{shortWallet(agent.playerId)}</div>
                     {agent.pvp && (agent.pvp.wins > 0 || agent.pvp.losses > 0) && (
                       <div className="text-[12px] font-bold whitespace-nowrap mt-0.5">
                         <span className="text-green-400">{agent.pvp.wins}W</span>
