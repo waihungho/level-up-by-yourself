@@ -187,7 +187,7 @@ export function SquadArena({ walletAddress, onAgentsChanged }: { walletAddress: 
             >
               {starting ? "Finding rival…" : `Squad Battle ⚔ (${remaining}/${view.maxBattles} today)`}
             </button>
-            <Link href="/squad" className="font-mono text-xs text-gray-400 underline">
+            <Link href="/squad" className="inline-flex items-center min-h-[44px] px-4 font-mono text-xs text-gray-400 underline">
               Edit squad
             </Link>
           </div>
