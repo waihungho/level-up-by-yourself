@@ -9,8 +9,8 @@
  */
 
 :root {
-  --lu-font-display: var(--font-geist-sans), system-ui, sans-serif;
-  --lu-font-body: var(--font-geist-sans), system-ui, sans-serif;
+  --lu-font-display: system-ui, sans-serif;
+  --lu-font-body: system-ui, sans-serif;
   --lu-bg: #0b0b12;
   --lu-bg-image: none;
   --lu-surface: #15151f;

@@ -34,11 +34,14 @@ interface PieceProps {
   delay?: number;
   duration?: number;
   crisp?: boolean;
+  /** Size of the drawing inside, when it differs from the placed size (the drawing is scaled to fit). */
+  vw?: number;
+  vh?: number;
   children: ReactNode;
 }
 
 /** A small moving piece placed at (x, y) in scene coordinates. */
-function Piece({ x, y, w, h, className, delay, duration, crisp, children }: PieceProps) {
+function Piece({ x, y, w, h, className, delay, duration, crisp, vw = w, vh = h, children }: PieceProps) {
   const style: CSSProperties = {
     position: "absolute",
     left: `${(x / W) * 100}%`,
@@ -49,7 +52,7 @@ function Piece({ x, y, w, h, className, delay, duration, crisp, children }: Piec
     animationDuration: duration !== undefined ? `${duration}s` : undefined,
   };
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} style={style} className={className} shapeRendering={crisp ? "crispEdges" : undefined} aria-hidden="true">
+    <svg viewBox={`0 0 ${vw} ${vh}`} style={style} className={className} shapeRendering={crisp ? "crispEdges" : undefined} aria-hidden="true">
       {children}
     </svg>
   );
@@ -223,10 +226,10 @@ export function MeadowScene() {
       <Piece x={-80} y={26} w={72} h={34} className="sc-drift" delay={-22}>
         <Cloud />
       </Piece>
-      <Piece x={-80} y={70} w={54} h={26} className="sc-drift" delay={-48} duration={80}>
+      <Piece x={-80} y={70} w={54} h={26} vw={72} vh={34} className="sc-drift" delay={-48} duration={80}>
         <Cloud fill="#f4fbff" />
       </Piece>
-      <Piece x={-80} y={6} w={44} h={21} className="sc-drift" delay={-5} duration={95}>
+      <Piece x={-80} y={6} w={44} h={21} vw={72} vh={34} className="sc-drift" delay={-5} duration={95}>
         <Cloud fill="#f4fbff" />
       </Piece>
       <Piece x={322} y={114} w={30} h={22} className="sc-wave">

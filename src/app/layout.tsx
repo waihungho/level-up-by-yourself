@@ -37,9 +37,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${nunito.variable} ${fredoka.variable} ${baloo.variable} ${pixelify.variable}`}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${nunito.variable} ${fredoka.variable} ${baloo.variable} ${pixelify.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <WalletProvider>
           <UnifiedWalletProvider>
