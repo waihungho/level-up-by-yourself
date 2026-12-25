@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useState } from "react";
-import { WalletConnectButton } from "@/components/WalletConnectButton";
+import { useEffect, useRef, useState } from "react";
+import { useWalletModal } from "@solana/wallet-adapter-react-ui";
 import { BackLink } from "@/components/ui/BackLink";
 import { Loading } from "@/components/ui/Loading";
+import { useUnifiedWallet } from "@/hooks/useUnifiedWallet";
 import { useSignInTry, type FailureView, type StepView } from "@/hooks/useSignInTry";
 import type { StepId } from "@/lib/sign-in/flow";
 import { FAILURES, seconds, shortWallet, untilDay } from "@/lib/sign-in/messages";
@@ -93,7 +94,7 @@ export function SignInTry() {
           ) : (
             <>
               <p className="mt-2 mb-4">First connect your wallet.</p>
-              <WalletConnectButton />
+              <ConnectButton />
             </>
           )}
         </section>
@@ -102,6 +103,17 @@ export function SignInTry() {
       {steps.length > 0 && <Steps way={way} steps={steps} />}
       {failure && <Failure failure={failure} way={way} wallet={wallet} />}
     </main>
+  );
+}
+
+/** Not WalletConnectButton: sharing that with the start page makes the bundler enlarge every page by 3 kB. */
+function ConnectButton() {
+  const { connect, isMobile } = useUnifiedWallet();
+  const { setVisible } = useWalletModal();
+  return (
+    <button type="button" onClick={() => (isMobile ? connect() : setVisible(true))} className="lu-btn lu-btn-primary">
+      Connect Wallet
+    </button>
   );
 }
 
@@ -147,8 +159,14 @@ function useNow(on: boolean): number {
 }
 
 function Failure({ failure, way, wallet }: { failure: FailureView; way: SignInWay; wallet: string | null }) {
+  // The whole box must be on the screenshot, not behind the menu at the bottom.
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: "center" });
+  }, []);
+
   return (
-    <section className="lu-card" role="alert" style={{ borderColor: "var(--lu-bad)" }}>
+    <section ref={box} className="lu-card" role="alert" style={{ borderColor: "var(--lu-bad)" }}>
       <h2 className="text-[18px] text-lu-bad">It did not work</h2>
       <p className="mt-2 text-[17px] font-bold">{FAILURES[failure.code]}</p>
       <p className="mt-3 text-[13px] text-lu-dim break-words">
