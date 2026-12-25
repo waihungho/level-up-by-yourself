@@ -1,4 +1,5 @@
 "use client";
+import { RoleTag } from "@/components/ui/RoleTag";
 import { Loading } from "@/components/ui/Loading";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -33,12 +34,6 @@ async function loadHallOfFame(): Promise<{ hall: HallEntry[]; trophies: { player
 }
 import type { Agent } from "@/lib/types";
 import Link from "next/link";
-
-const ROLE_BADGE: Record<string, string> = {
-  future: "bg-purple-700 text-purple-200",
-  modern: "bg-blue-700 text-blue-200",
-  medieval: "bg-amber-700 text-amber-200",
-};
 
 const CATEGORY_COLORS: Record<string, string> = {
   Physical: "text-red-400",
@@ -301,71 +296,41 @@ export default function RankPage() {
                     />
                   </div>
 
-                  {/* Info */}
+                  {/* Info: name and tags, then wallet and best skill */}
                   <div className="flex-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className={`w-full text-[15px] font-bold truncate ${nameColorClass(cosmetics[agent.id]?.namecolor) || "text-white"}`}>
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className={`text-[15px] font-bold truncate ${nameColorClass(cosmetics[agent.id]?.namecolor) || "text-white"}`}>
                         {agent.name}
                       </span>
-                      <span
-                        className={`text-[11px] px-1.5 py-0.5 rounded font-mono ${ROLE_BADGE[agent.role]}`}
-                      >
-                        {agent.role}
-                      </span>
-                      {isOwn && (
-                        <span className="text-[11px] px-1.5 py-0.5 rounded font-mono bg-purple-800 text-purple-300">
-                          YOU
-                        </span>
-                      )}
+                      <RoleTag role={agent.role} className="shrink-0" />
+                      {isOwn && <span className="lu-tag tone-sun shrink-0">YOU</span>}
                     </div>
-                    <div className="flex flex-wrap items-center gap-x-2 mt-1">
-                      <span className="font-mono text-[11px] text-gray-500">
-                        {shortWallet(agent.playerId)}
-                      </span>
-                      {titles[agent.playerId] && (
-                        <span className="font-mono text-[11px] px-1 rounded bg-yellow-900/40 text-yellow-300 border border-yellow-700/50">
-                          {titleLabel(titles[agent.playerId])}
-                        </span>
-                      )}
-                      <span className="text-gray-700">·</span>
-                      <span
-                        className={`font-mono text-[11px] ${CATEGORY_COLORS[topCategory]}`}
-                      >
-                        Best: {topCategory}
-                      </span>
+                    <div className="flex items-center gap-1.5 mt-1 text-[12px] whitespace-nowrap min-w-0">
+                      <span className="text-gray-500">{shortWallet(agent.playerId)}</span>
+                      <span className="text-gray-600" aria-hidden="true">·</span>
+                      <span className={`truncate ${CATEGORY_COLORS[topCategory]}`}>Best: {topCategory}</span>
                     </div>
+                    {titles[agent.playerId] && (
+                      <span className="inline-block mt-1 text-[11px] px-1 rounded bg-yellow-900/40 text-yellow-300 border border-yellow-700/50">
+                        {titleLabel(titles[agent.playerId])}
+                      </span>
+                    )}
                   </div>
 
-                  {/* Ability Score */}
+                  {/* Ability score, and the PvP record once the agent has fought */}
                   <div className="shrink-0 text-right">
-                    <div className="font-mono font-bold text-white text-sm">
-                      {Math.round(agent.totalAbility)}
+                    <div className="font-bold text-white text-[16px] leading-tight whitespace-nowrap">
+                      {Math.round(agent.totalAbility)} <span className="text-[11px] font-normal text-gray-500">AP</span>
                     </div>
-                    <div className="font-mono text-[11px] text-gray-500">
-                      AP
-                    </div>
+                    {agent.pvp && (agent.pvp.wins > 0 || agent.pvp.losses > 0) && (
+                      <div className="text-[12px] font-bold whitespace-nowrap mt-0.5">
+                        <span className="text-green-400">{agent.pvp.wins}W</span>
+                        <span className="text-gray-600"> - </span>
+                        <span className="text-red-400">{agent.pvp.losses}L</span>
+                        <span className="text-[11px] font-normal text-gray-500"> PvP</span>
+                      </div>
+                    )}
                   </div>
-
-                  {/* PvP Record */}
-                  {(() => {
-                    const stat = agent.pvp;
-                    if (!stat || (stat.wins === 0 && stat.losses === 0)) return (
-                      <div className="shrink-0 text-right ml-2">
-                        <div className="font-mono text-[11px] text-gray-600">—</div>
-                        <div className="font-mono text-[11px] text-gray-600">W-L</div>
-                      </div>
-                    );
-                    return (
-                      <div className="shrink-0 text-right ml-2">
-                        <div className="font-mono text-xs font-bold">
-                          <span className="text-green-400">{stat.wins}W</span>
-                          <span className="text-gray-600"> - </span>
-                          <span className="text-red-400">{stat.losses}L</span>
-                        </div>
-                        <div className="font-mono text-[11px] text-gray-500">PvP</div>
-                      </div>
-                    );
-                  })()}
                 </div>
               </Link>
             );

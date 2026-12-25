@@ -1,4 +1,5 @@
 "use client";
+import { RoleTag } from "@/components/ui/RoleTag";
 import { Burst } from "@/components/ui/Burst";
 import { BackLink } from "@/components/ui/BackLink";
 import { useEffect, useState, useCallback } from "react";
@@ -39,12 +40,6 @@ function getTimeUntilMidnight(): string {
   const s = Math.floor((diff % (1000 * 60)) / 1000);
   return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
-
-const ROLE_BADGE: Record<string, string> = {
-  future: "bg-purple-700 text-purple-200",
-  modern: "bg-blue-700 text-blue-200",
-  medieval: "bg-amber-700 text-amber-200",
-};
 
 type Phase = "select" | "battle";
 
@@ -331,9 +326,7 @@ export default function BattlePage() {
             {/* Opponent identity */}
             <p className="text-center font-mono text-xs text-gray-400">
               vs <span className="text-white font-bold">{pvpOpponent.name}</span>
-              <span className={`ml-2 inline-block px-1.5 py-0.5 rounded text-[11px] font-mono ${ROLE_BADGE[pvpOpponent.role]}`}>
-                {pvpOpponent.role}
-              </span>
+              <RoleTag role={pvpOpponent.role} className="ml-2" />
             </p>
 
             <p className="text-center font-mono text-xs text-gray-400">
@@ -451,9 +444,7 @@ export default function BattlePage() {
                     />
                   </div>
                   <p className="font-mono text-xs font-bold text-white truncate">{agent.name}</p>
-                  <span className={`inline-block mt-1 text-[11px] px-1.5 py-0.5 rounded font-mono ${ROLE_BADGE[agent.role]}`}>
-                    {agent.role}
-                  </span>
+                  <RoleTag role={agent.role} className="mt-1" />
                   <p className={`font-mono text-[11px] mt-1 ${disabled ? "text-red-400" : "text-gray-500"}`}>
                     PvP: {pvpRemaining}/{pvpMax(agent.id)}
                   </p>
@@ -559,9 +550,7 @@ export default function BattlePage() {
                     <p className="font-mono text-xs font-bold text-white truncate">
                       {agent.name}
                     </p>
-                    <span className={`inline-block mt-1 text-[11px] px-1.5 py-0.5 rounded font-mono ${ROLE_BADGE[agent.role]}`}>
-                      {agent.role}
-                    </span>
+                    <RoleTag role={agent.role} className="mt-1" />
                     <p className="font-mono text-[11px] text-gray-500 mt-1">
                       HP: {Math.round(totalHp)}
                     </p>
