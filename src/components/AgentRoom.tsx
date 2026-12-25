@@ -296,12 +296,13 @@ function buildScene(app: PIXI.Application, offsetX: number, offsetY: number, can
   floorFxLayer.addChild(holoRing);
 
   // Center ground icon — flat on iso floor
-  // Icon is 2516×1696 px; target ~88px wide on screen
-  const ICON_NATIVE_W = 2516;
+  // A 384×259 px copy of app_icon.png (the 8 MB original is 2516 px wide and is drawn at most
+  // 300 px wide here); target ~88px wide on screen
+  const ICON_NATIVE_W = 384;
   const ICON_SCALE_X = 300 / ICON_NATIVE_W;
   const ICON_SCALE_Y = ICON_SCALE_X * 0.44;         // squish to lie flat on iso floor
   const centerPos = isoToScreen(GRID_SIZE / 2, GRID_SIZE / 2, offsetX, offsetY);
-  const iconTex = PIXI.Texture.from("/app_icon.png");
+  const iconTex = PIXI.Texture.from("/app_icon_floor.png");
   const centerIcon = new PIXI.Sprite(iconTex);
   centerIcon.anchor.set(0.5);
   centerIcon.x = centerPos.sx;
