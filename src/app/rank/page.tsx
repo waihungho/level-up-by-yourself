@@ -303,8 +303,8 @@ export default function RankPage() {
 
                   {/* Info */}
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className={`font-mono text-sm font-bold truncate ${nameColorClass(cosmetics[agent.id]?.namecolor) || "text-white"}`}>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className={`w-full text-[15px] font-bold truncate ${nameColorClass(cosmetics[agent.id]?.namecolor) || "text-white"}`}>
                         {agent.name}
                       </span>
                       <span
@@ -318,7 +318,7 @@ export default function RankPage() {
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-2 mt-0.5">
+                    <div className="flex flex-wrap items-center gap-x-2 mt-1">
                       <span className="font-mono text-[11px] text-gray-500">
                         {shortWallet(agent.playerId)}
                       </span>

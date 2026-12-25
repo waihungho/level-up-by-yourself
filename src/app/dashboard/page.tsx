@@ -51,7 +51,7 @@ function DailyTaskList() {
   return (
     <section className="lu-card">
       <div className="flex items-baseline justify-between mb-2">
-        <h2 className="lu-display text-[18px]">Daily Tasks</h2>
+        <h2 className="text-[17px]">Daily Tasks</h2>
         <span className={`text-[13px] font-bold ${allDone ? "text-lu-good" : "text-lu-dim"}`}>
           {allDone ? "All done!" : `${doneCount} of ${DAILY_TASKS.length}`}
         </span>
@@ -154,7 +154,7 @@ export default function Dashboard() {
     <main className="lu-page">
       <header className="flex items-center gap-2 mb-4">
         <div className="flex-1 min-w-0">
-          <h1 className="lu-display text-[22px] truncate">Level Up</h1>
+          <h1 className="text-[22px] truncate">Level Up</h1>
           <p className="text-[12px] font-bold text-lu-dim">by Yourself</p>
         </div>
         <GemChip />
@@ -170,7 +170,7 @@ export default function Dashboard() {
 
       <section className="lu-card" style={{ padding: 10 }}>
         <div className="flex items-baseline justify-between px-1 pt-0.5 pb-2">
-          <h2 className="lu-display text-[18px]">My Agents</h2>
+          <h2 className="text-[17px]">My Agents</h2>
           <span className="text-[13px] font-bold text-lu-dim">{agents.length} at home</span>
         </div>
         <AgentScene agents={agents} />

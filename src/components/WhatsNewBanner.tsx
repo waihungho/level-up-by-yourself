@@ -44,7 +44,7 @@ export function WhatsNewBanner() {
         <button type="button" onClick={dismiss} aria-label="Dismiss what's new" className="absolute top-0 right-0 w-11 h-11 grid place-items-center text-lu-dim">
           <Icon name="close" size={18} />
         </button>
-        <h2 className="lu-display text-[16px] mb-2 pr-10">What&apos;s new</h2>
+        <h2 className="text-[16px] mb-2 pr-10">What&apos;s new</h2>
         <ul className="space-y-1">
           {FEATURES.map((f) => (
             <li key={f.href}>

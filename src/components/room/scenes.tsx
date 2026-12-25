@@ -136,7 +136,7 @@ export function ArcadeScene() {
         {/* sign */}
         <rect x="268" y="124" width="64" height="24" fill="#0b1024" stroke="#ff6fae" strokeWidth="2" />
         <rect x="298" y="148" width="4" height="30" fill="#3d4d94" />
-        <text x="300" y="142" textAnchor="middle" fontSize="15" fill="#ffd447" style={{ fontFamily: "var(--lu-font-display)", fontWeight: 700 }}>
+        <text x="300" y="142" textAnchor="middle" fontSize="15" fill="#ffd447" style={{ fontFamily: "var(--lu-font-pixel)", fontWeight: 700 }}>
           LV UP
         </text>
       </Backdrop>

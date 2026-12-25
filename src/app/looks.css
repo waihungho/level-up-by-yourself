@@ -3,14 +3,16 @@
  * pieces (page, card, button, chip, tile). Screens use the `lu-*` classes and the `lu-*`
  * colour utilities, so changing the look means changing the tokens below.
  *
- * Reading comes first: the pixel face (`--lu-font-display`) is for titles and large labels
- * only; body text and every digit are set in the plain face (see layout.tsx: the pixel font
+ * Reading comes first: the pixel face (`--lu-font-pixel`) is for titles only, in capitals;
+ * body text, labels and every digit are set in the plain face (see layout.tsx: the pixel font
  * file is declared without digits, so numbers always fall through to the plain face).
  */
 
 :root {
   --lu-font-body: var(--font-nunito), system-ui, sans-serif;
-  --lu-font-display: var(--font-pixelify), var(--font-nunito), system-ui, sans-serif;
+  --lu-font-pixel: var(--font-pixelify), var(--font-nunito), system-ui, sans-serif;
+  /* Labels, names, buttons: the plain face, heavy. */
+  --lu-font-display: var(--font-nunito), system-ui, sans-serif;
   --lu-bg: #0b1024;
   --lu-bg-image: linear-gradient(180deg, #151d45 0, #0b1024 380px);
   --lu-surface: #141b3a;
@@ -33,8 +35,8 @@
   --lu-btn-line: #5466b8;
   --lu-btn-lip: #050816;
   --lu-nav-bg: #101736;
-  --lu-display-weight: 600;
-  --lu-display-spacing: 0.02em;
+  --lu-display-weight: 800;
+  --lu-display-spacing: 0;
 
   /*
    * Most screens are written with Tailwind's gray and purple scales and "rounded" corners.
@@ -112,15 +114,21 @@ main button[class*="bg-gradient"],
 main a[class*="bg-purple-6"][class*="py-"],
 main a[class*="bg-green-6"][class*="py-"] {
   box-shadow: 0 3px 0 var(--lu-btn-lip);
-  font-family: var(--lu-font-display);
-  font-weight: var(--lu-display-weight);
+  font-weight: 800;
 }
 
-/* Titles in the pixel face, everywhere. */
+/*
+ * Page and section titles are the only pixel lettering, and always in capitals: the pixel
+ * face's small letters are easy to misread ("a" looks like "o"), its capitals are not.
+ */
 h1,
-h2 {
-  font-family: var(--lu-font-display);
-  letter-spacing: var(--lu-display-spacing);
+h2,
+.lu-title {
+  font-family: var(--lu-font-pixel);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.15;
 }
 
 /* A tap is answered at once on a phone (hover styles do nothing there). */
