@@ -122,8 +122,10 @@ async function finish(deps: FlowDeps, proof: object, trouble: SignInFailure | nu
 type Refused = { error: ServerRefusal; detail?: string };
 
 async function call<T>(deps: Pick<FlowDeps, "fetch">, path: string, method: string, body?: object): Promise<T | Refused> {
+  // Browsers refuse fetch when it is called as a method of another object.
+  const { fetch } = deps;
   try {
-    const res = await deps.fetch(path, {
+    const res = await fetch(path, {
       method,
       headers: body && { "Content-Type": "application/json" },
       body: body && JSON.stringify(body),

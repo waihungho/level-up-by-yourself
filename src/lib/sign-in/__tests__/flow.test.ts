@@ -22,7 +22,8 @@ beforeEach(() => {
   session = { ready: true, pass };
 });
 
-const server = vi.fn(async (path: string, init: RequestInit) => {
+const server = vi.fn(async function (this: unknown, path: string, init: RequestInit) {
+  if (this !== undefined) throw new TypeError("Illegal invocation"); // as browsers do
   sent.push({ path, method: init.method!, body: init.body ? JSON.parse(init.body as string) : {} });
   if (path.endsWith("/start")) return Response.json(started());
   if (path.endsWith("/finish")) return Response.json(finishAnswers.length > 1 ? finishAnswers.shift() : finishAnswers[0]);
