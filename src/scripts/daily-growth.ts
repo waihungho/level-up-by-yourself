@@ -1,5 +1,16 @@
 import { DIMENSIONS, ROLE_WEIGHTS, WEIGHT_VALUES, GROWTH_TIERS } from "@/lib/constants";
+import { selectAllPages } from "@/lib/supabase-pages";
 import type { RoleCategory } from "@/lib/types";
+
+/** Agents grown at the same time. One by one, the job would not fit the route's 300 s as the game grows. */
+const AGENTS_AT_ONCE = 8;
+
+interface AgentRow {
+  id: string;
+  name: string;
+  role: RoleCategory;
+  levelup_players: { ability_score: number };
+}
 
 // --- Pure functions (testable) ---
 
@@ -35,6 +46,11 @@ export function calculateGrowth(
   return changes;
 }
 
+/** Supabase errors are plain objects, which would print as "[object Object]". */
+function errorMessage(e: unknown): string {
+  return (e as { message?: string } | null)?.message ?? String(e);
+}
+
 // --- Main function ---
 
 export async function runDailyGrowth() {
@@ -51,27 +67,33 @@ export async function runDailyGrowth() {
   const supabase = createClient(supabaseUrl, supabaseKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const today = new Date().toISOString().split("T")[0];
 
-  // Fetch all agents with player ability scores
-  const { data: agents, error } = await supabase
-    .from("levelup_agents")
-    .select("*, levelup_players!inner(ability_score)")
-    .order("player_id");
+  // Both reads are paged (a response stops at 1000 rows) and ordered by the unique id. If either
+  // fails the job stops here: without today's full log, a second run would grow agents twice.
+  const agentRows = await selectAllPages<AgentRow>((from, to) =>
+    supabase
+      .from("levelup_agents")
+      .select("id, name, role, levelup_players!inner(ability_score)")
+      .order("id")
+      .range(from, to)
+      .overrideTypes<AgentRow[], { merge: false }>()
+  ).catch((e) => {
+    throw new Error(`Failed to fetch agents: ${errorMessage(e)}`);
+  });
+  // A summon between two pages shifts the rows, so the same agent can arrive twice.
+  const agents = [...new Map(agentRows.map((a) => [a.id, a])).values()];
 
-  if (error) {
-    throw new Error(`Failed to fetch agents: ${error.message}`);
-  }
-
-  if (!agents?.length) {
+  if (!agents.length) {
     console.log("No agents to process.");
     return;
   }
 
   // Find agents already grown today
-  const { data: existingLogs } = await supabase
-    .from("levelup_growth_logs")
-    .select("agent_id")
-    .eq("date", today);
-  const alreadyGrown = new Set((existingLogs ?? []).map((r: any) => r.agent_id));
+  const existingLogs = await selectAllPages<{ agent_id: string }>((from, to) =>
+    supabase.from("levelup_growth_logs").select("agent_id").eq("date", today).order("id").range(from, to)
+  ).catch((e) => {
+    throw new Error(`Failed to fetch today's growth logs: ${errorMessage(e)}`);
+  });
+  const alreadyGrown = new Set(existingLogs.map((r) => r.agent_id));
 
   // Agents with an active Training Scroll grow twice as fast (needs the service-role key; skipped if missing).
   const { getAllActiveGrowthBuffs } = await import("@/lib/shop/shop-db");
@@ -84,11 +106,12 @@ export async function runDailyGrowth() {
 
   let grown = 0;
   let skipped = 0;
+  let failures = 0;
 
-  for (const agent of agents) {
+  async function growAgent(agent: AgentRow): Promise<void> {
     if (alreadyGrown.has(agent.id)) {
       skipped++;
-      continue;
+      return;
     }
 
     const multiplier = effectiveMultiplier(agent.levelup_players.ability_score, scrolled.has(agent.id));
@@ -97,7 +120,7 @@ export async function runDailyGrowth() {
     if (Object.keys(changes).length === 0) {
       console.log(`  ${agent.name}: no growth today`);
       skipped++;
-      continue;
+      return;
     }
 
     // Update dimensions (an error here used to be ignored, so a permissions problem grew nothing silently)
@@ -109,7 +132,8 @@ export async function runDailyGrowth() {
     const failed = results.find((r) => r.error);
     if (failed) {
       console.error(`  ${agent.name}: failed to apply growth -`, failed.error?.message);
-      continue;
+      failures++;
+      return;
     }
 
     // Log growth
@@ -122,7 +146,8 @@ export async function runDailyGrowth() {
 
     if (logError) {
       console.error(`  ${agent.name}: failed to save log -`, logError.message);
-      continue;
+      failures++;
+      return;
     }
 
     const dimSummary = Object.entries(changes)
@@ -135,7 +160,21 @@ export async function runDailyGrowth() {
     grown++;
   }
 
-  console.log(`\nDone. ${grown} grown, ${skipped} skipped.`);
+  // Each worker takes the next agent from the shared queue; a fault with one agent never stops the others.
+  const queue = agents.values();
+  async function worker(): Promise<void> {
+    for (const agent of queue) {
+      try {
+        await growAgent(agent);
+      } catch (e) {
+        failures++;
+        console.error(`  ${agent.name}: failed -`, errorMessage(e));
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: AGENTS_AT_ONCE }, worker));
+
+  console.log(`\nDone. ${grown} grown, ${skipped} skipped, ${failures} failed.`);
 }
 
 // Run if called directly
