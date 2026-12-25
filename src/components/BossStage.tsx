@@ -56,14 +56,12 @@ export function BossStage({ def, boss, phase, weakness }: BossStageProps) {
       </div>
 
       <div className="space-y-1">
-        <div className="flex justify-between font-mono text-xs">
-          <span className={defeated ? "text-gray-400" : style.text}>{defeated ? "DEFEATED" : style.label}</span>
-          <span className="text-gray-300">
-            {boss.hpRemaining.toLocaleString()} / {boss.maxHp.toLocaleString()}
-          </span>
-        </div>
+        <div className={`font-mono text-xs ${defeated ? "text-gray-400" : style.text}`}>{defeated ? "DEFEATED" : style.label}</div>
         <div className="h-4 bg-gray-800 rounded-full overflow-hidden border border-gray-700" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Boss HP">
           <div className={`h-full transition-all duration-700 ${style.bar}`} style={{ width: `${pct}%` }} />
+        </div>
+        <div className="font-mono text-xs text-gray-300 text-right">
+          {boss.hpRemaining.toLocaleString()} / {boss.maxHp.toLocaleString()}
         </div>
       </div>
 

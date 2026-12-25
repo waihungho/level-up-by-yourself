@@ -55,7 +55,7 @@ export function RaidBanner() {
       </span>
       <span className="flex-1 min-w-0">
         <span className="flex items-baseline justify-between gap-2">
-          <span className="lu-display text-[16px] truncate">{def.name} is attacking!</span>
+          <span className="lu-display text-[16px] leading-tight min-w-0">{def.name} is attacking!</span>
           <span className="text-[13px] font-bold text-lu-bad shrink-0">{Math.round(hp * 100)}% HP</span>
         </span>
         <span className="lu-progress block my-1.5">

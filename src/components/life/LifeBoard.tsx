@@ -125,7 +125,8 @@ export function LifeBoard({ walletAddress, onGrowth }: LifeBoardProps) {
 
       <CapBar points={view.todayPoints} cap={view.cap} streak={view.streak} />
 
-      <div aria-live="polite" className="min-h-[1rem]">
+      {/* Always in the page so screen readers hear new messages; takes no room while empty. */}
+      <div aria-live="polite" style={message ? undefined : { margin: 0 }}>
         {message && <p className={`font-mono text-xs ${message.good ? "text-green-300" : "text-amber-300"}`}>{message.text}</p>}
       </div>
 
