@@ -5,6 +5,7 @@ import { useGame } from "@/components/GameProvider";
 import { WalletConnectButton } from "@/components/WalletConnectButton";
 import Link from "next/link";
 import { CherryLegalLinks } from "@/components/CherryLegalLinks";
+import { VersionText } from "@/components/sign-in/VersionText";
 import { PixelSprite } from "@/components/PixelSprite";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import type { RoleCategory } from "@/lib/types";
@@ -67,7 +68,7 @@ export default function Home() {
           <Icon name="chevron" size={18} />
         </Link>
       )}
-      <p className="text-lu-dim text-[12px] mt-8">v1.0.0</p>
+      <VersionText />
       <CherryLegalLinks />
     </main>
   );
