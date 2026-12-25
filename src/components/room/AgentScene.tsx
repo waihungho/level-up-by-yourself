@@ -1,5 +1,5 @@
 "use client";
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { PixelSprite } from "@/components/PixelSprite";
 import { Icon } from "@/components/ui/Icon";
@@ -17,6 +17,7 @@ const TICK_MS = 700;
 const SPEED = 26; // scene units per second
 const MIN_PAUSE_MS = 2500;
 const MAX_PAUSE_MS = 7000;
+const TRIES = 6;
 
 interface Spot {
   x: number;
@@ -30,7 +31,7 @@ interface Spot {
 
 function homeSpot(index: number, count: number): Spot {
   const x = WALK.x0 + ((index + 0.5) / count) * (WALK.x1 - WALK.x0);
-  const y = WALK.y0 + (((index * 37) % 100) / 100) * (WALK.y1 - WALK.y0);
+  const y = WALK.y0 + (index % 2 ? 0.8 : 0.15) * (WALK.y1 - WALK.y0);
   return { x, y, flip: index % 2 === 1, walking: false, ms: 0 };
 }
 
@@ -103,6 +104,8 @@ export function AgentScene({ agents, look }: AgentSceneProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [moves, setMoves] = useState<Record<string, Spot>>({});
+  // Same value as `moves`, readable from the timer without re-creating it.
+  const movesRef = useRef(moves);
   const [selected, setSelected] = useState<{ id: string; hop: number } | null>(null);
   const [paused, setPaused] = useState(false);
 
@@ -135,32 +138,45 @@ export function AgentScene({ agents, look }: AgentSceneProps) {
       if (document.hidden) return;
       const now = performance.now();
       const list = shownRef.current;
-      setMoves((prev) => {
-        let next: Record<string, Spot> | null = null;
-        list.forEach((agent, i) => {
-          const cur = prev[agent.id] ?? homeSpot(i, list.length);
-          const until = walkUntil.get(agent.id);
-          if (cur.walking && until !== undefined && now >= until) {
-            (next ??= { ...prev })[agent.id] = { ...cur, walking: false };
-            return;
-          }
-          if (cur.walking) return;
-          const due = nextAt.get(agent.id);
-          if (due === undefined) {
-            // First sight: stagger the first strolls.
-            nextAt.set(agent.id, now + 400 + Math.random() * 5000);
-            return;
-          }
-          if (now < due) return;
+      const prev = movesRef.current;
+      let next: Record<string, Spot> | null = null;
+      const spotOf = (id: string, i: number) => next?.[id] ?? prev[id] ?? homeSpot(i, list.length);
+      list.forEach((agent, i) => {
+        const cur = spotOf(agent.id, i);
+        if (cur.walking) {
+          if (now >= (walkUntil.get(agent.id) ?? 0)) (next ??= { ...prev })[agent.id] = { ...cur, walking: false };
+          return;
+        }
+        const due = nextAt.get(agent.id);
+        if (due === undefined) {
+          // First sight: stagger the first strolls.
+          nextAt.set(agent.id, now + 400 + Math.random() * 5000);
+          return;
+        }
+        if (now < due) return;
+        // Of a few random places, walk to the one with the most room around it.
+        let best = { x: cur.x, y: cur.y, room: -1 };
+        for (let t = 0; t < TRIES; t++) {
           const x = WALK.x0 + Math.random() * (WALK.x1 - WALK.x0);
           const y = WALK.y0 + Math.random() * (WALK.y1 - WALK.y0);
-          const ms = Math.max(600, (Math.hypot(x - cur.x, y - cur.y) / SPEED) * 1000);
-          walkUntil.set(agent.id, now + ms);
-          nextAt.set(agent.id, now + ms + MIN_PAUSE_MS + Math.random() * (MAX_PAUSE_MS - MIN_PAUSE_MS));
-          (next ??= { ...prev })[agent.id] = { x, y, flip: x < cur.x, walking: true, ms };
-        });
-        return next ?? prev;
+          let room = Infinity;
+          list.forEach((other, j) => {
+            if (other.id === agent.id) return;
+            const o = spotOf(other.id, j);
+            // Depth is squeezed on screen, so distance in y counts more.
+            room = Math.min(room, Math.hypot(x - o.x, (y - o.y) * 2.5));
+          });
+          if (room > best.room) best = { x, y, room };
+        }
+        const ms = Math.max(600, (Math.hypot(best.x - cur.x, best.y - cur.y) / SPEED) * 1000);
+        walkUntil.set(agent.id, now + ms);
+        nextAt.set(agent.id, now + ms + MIN_PAUSE_MS + Math.random() * (MAX_PAUSE_MS - MIN_PAUSE_MS));
+        (next ??= { ...prev })[agent.id] = { x: best.x, y: best.y, flip: best.x < cur.x, walking: true, ms };
       });
+      if (next) {
+        movesRef.current = next;
+        setMoves(next);
+      }
     }, TICK_MS);
     return () => clearInterval(timer);
   }, [paused]);
@@ -173,7 +189,7 @@ export function AgentScene({ agents, look }: AgentSceneProps) {
     return () => clearTimeout(t);
   }, [selectedKey]);
 
-  const select = (id: string) => setSelected((s) => ({ id, hop: (s?.hop ?? 0) + 1 }));
+  const select = useCallback((id: string) => setSelected((s) => ({ id, hop: (s?.hop ?? 0) + 1 })), []);
   const size = width >= 480 ? 96 : 64;
   const picked = selected ? shown.find((a) => a.id === selected.id) : undefined;
 
