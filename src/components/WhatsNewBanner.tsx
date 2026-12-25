@@ -14,7 +14,7 @@ const FEATURES = [
   { href: "/summon", icon: "✨", title: "Shiny Agents", text: "1 in 64 summons is a shiny, with a rare colour scheme and sparkle." },
 ];
 
-export function WhatsNewBanner({ fresh = false }: { fresh?: boolean }) {
+export function WhatsNewBanner() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -39,8 +39,7 @@ export function WhatsNewBanner({ fresh = false }: { fresh?: boolean }) {
 
   if (!visible) return null;
 
-  if (fresh) {
-    return (
+  return (
       <section className="lu-card lu-enter relative mb-4" aria-label="What's new">
         <button type="button" onClick={dismiss} aria-label="Dismiss what's new" className="absolute top-0 right-0 w-11 h-11 grid place-items-center text-lu-dim">
           <Icon name="close" size={18} />
@@ -62,35 +61,5 @@ export function WhatsNewBanner({ fresh = false }: { fresh?: boolean }) {
           ))}
         </ul>
       </section>
-    );
-  }
-
-  return (
-    <section className="relative mb-4 rounded-lg border border-purple-600/50 bg-gradient-to-br from-purple-950/70 to-gray-900 p-4" aria-label="What's new">
-      <button
-        type="button"
-        onClick={dismiss}
-        aria-label="Dismiss what's new"
-        className="absolute top-1 right-1 w-9 h-9 flex items-center justify-center text-gray-400 hover:text-white font-mono"
-      >
-        ×
-      </button>
-      <h2 className="font-mono text-sm font-bold text-purple-200 mb-2">✨ What&apos;s new</h2>
-      <ul className="space-y-2">
-        {FEATURES.map((f) => (
-          <li key={f.href}>
-            <Link href={f.href} className="flex gap-2 items-start rounded px-1 py-0.5 hover:bg-white/5">
-              <span className="text-base leading-5" aria-hidden="true">
-                {f.icon}
-              </span>
-              <span className="font-mono text-xs">
-                <span className="font-bold text-white">{f.title}</span>
-                <span className="text-gray-400"> — {f.text}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </section>
   );
 }

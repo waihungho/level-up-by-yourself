@@ -4,9 +4,8 @@ import Link from "next/link";
 import { PixelSprite } from "@/components/PixelSprite";
 import { Icon } from "@/components/ui/Icon";
 import { isShiny } from "@/lib/shiny";
-import type { Look } from "@/lib/look";
 import type { Agent } from "@/lib/types";
-import { ArcadeScene, CampScene, MeadowScene } from "./scenes";
+import { ArcadeScene } from "./scenes";
 
 /** Scene coordinates (see scenes.tsx): agents stroll inside this band of ground. */
 const VB_W = 360;
@@ -92,7 +91,6 @@ const Walker = memo(function Walker({ agent, spot, size, width, selected, hop, o
 
 interface AgentSceneProps {
   agents: Agent[];
-  look: Look;
 }
 
 /**
@@ -100,7 +98,7 @@ interface AgentSceneProps {
  * stroll (no per-frame script); a slow timer only decides who walks where next. Stops
  * while off screen, in a background tab, or when the phone asks for reduced motion.
  */
-export function AgentScene({ agents, look }: AgentSceneProps) {
+export function AgentScene({ agents }: AgentSceneProps) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [moves, setMoves] = useState<Record<string, Spot>>({});
@@ -198,11 +196,9 @@ export function AgentScene({ agents, look }: AgentSceneProps) {
       ref={boxRef}
       data-perf-ready
       className={`lu-scene relative w-full overflow-hidden select-none ${paused ? "is-paused" : ""}`}
-      style={{ aspectRatio: "4 / 3", borderRadius: "calc(var(--lu-radius) - 6px)", contain: "layout paint" }}
+      style={{ aspectRatio: "4 / 3", contain: "layout paint" }}
     >
-      {look === "a" && <CampScene />}
-      {look === "b" && <MeadowScene />}
-      {look === "c" && <ArcadeScene />}
+      <ArcadeScene />
 
       {width > 0 &&
         shown.map((agent, i) => (

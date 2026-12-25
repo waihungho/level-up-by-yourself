@@ -1,30 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { WalletProvider } from "@/components/WalletProvider";
 import { UnifiedWalletProvider } from "@/hooks/useUnifiedWallet";
 import { GameProvider } from "@/components/GameProvider";
 import { NavBar } from "@/components/NavBar";
-import { LookSwitch } from "@/components/ui/LookSwitch";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Both fonts are under the SIL Open Font License and served by the game itself (src/fonts).
+const nunito = localFont({ src: "../fonts/nunito-latin.woff2", variable: "--font-nunito", weight: "400 900", display: "swap" });
+// The pixel face is for titles only. It is declared WITHOUT digits (unicode-range), so every
+// number falls through to Nunito and can't be misread. No size-adjusted fallback either:
+// it would sit between the two and catch the digits.
+const pixelify = localFont({
+  src: "../fonts/pixelify-sans-latin.woff2",
+  variable: "--font-pixelify",
+  weight: "400 700",
+  display: "swap",
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0020-002F, U+003A-007E, U+00A0-00FF" }],
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-// TEMPORARY: fonts of the three candidate looks (SIL Open Font License, files in src/fonts,
-// served by the game itself). None is preloaded, so today's look downloads nothing new.
-// Keep only the winner's.
-const nunito = localFont({ src: "../fonts/nunito-latin.woff2", variable: "--font-nunito", weight: "400 900", preload: false });
-const fredoka = localFont({ src: "../fonts/fredoka-latin.woff2", variable: "--font-fredoka", weight: "400 700", preload: false });
-const baloo = localFont({ src: "../fonts/baloo2-latin.woff2", variable: "--font-baloo", weight: "400 800", preload: false });
-const pixelify = localFont({ src: "../fonts/pixelify-sans-latin.woff2", variable: "--font-pixelify", weight: "400 700", preload: false });
 
 export const metadata: Metadata = {
   title: "Level Up By Yourself",
@@ -37,16 +31,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${nunito.variable} ${fredoka.variable} ${baloo.variable} ${pixelify.variable}`}>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+    <html lang="en" className={`${nunito.variable} ${pixelify.variable}`}>
+      <body className="antialiased">
         <WalletProvider>
           <UnifiedWalletProvider>
             <GameProvider>
               {children}
               <NavBar />
-              <LookSwitch />
             </GameProvider>
           </UnifiedWalletProvider>
         </WalletProvider>
