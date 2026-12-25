@@ -49,7 +49,6 @@ export interface StartResponse {
   challenge: string;
   number: string;
   text: string;
-  expiresAt: number;
 }
 
 export interface Pass {

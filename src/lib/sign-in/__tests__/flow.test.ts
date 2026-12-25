@@ -8,7 +8,7 @@ import { buildSignInTransaction } from "../transaction";
 
 const wallet = Keypair.generate().publicKey.toBase58();
 const pass = { wallet, until: PASS_TTL_MS };
-const started = () => ({ challenge: "challenge", number: "NUMBER", text: "text", expiresAt: now + 300_000 });
+const started = () => ({ challenge: "challenge", number: "NUMBER", text: "text" });
 
 let now: number;
 let sent: Array<{ path: string; method: string; body: Record<string, unknown> }>;

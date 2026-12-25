@@ -1,5 +1,4 @@
-import type { FinishResponse, ServerRefusal, SessionResponse, SignInWay, StartResponse } from "./shared";
-import { signInMemo, type Pass } from "./shared";
+import { NUMBER_TTL_MS, signInMemo, type FinishResponse, type Pass, type ServerRefusal, type SessionResponse, type SignInWay, type StartResponse } from "./shared";
 
 /* The page's side of a sign-in, step by step, without React so tests can run it with a pretend wallet and server. */
 
@@ -79,7 +78,7 @@ export async function runSignIn(deps: FlowDeps): Promise<Pass> {
   let trouble: SignInFailure | null = null;
   const signature = await step("wallet", async () => {
     try {
-      return await beforeEnd(deps, ask(), start.expiresAt);
+      return await beforeEnd(ask());
     } catch (e) {
       const failure = walletFailure(e);
       if (deps.way === "text" || (failure.code !== "app_silent" && failure.code !== "wallet_error")) throw failure;
@@ -148,12 +147,11 @@ export async function signOut(fetchFn: typeof fetch): Promise<void> {
   if ("error" in answer) throw new SignInFailure(answer.error);
 }
 
-/** A wallet that never answers ends with the number. */
-function beforeEnd<T>(deps: Pick<FlowDeps, "now">, answer: Promise<T>, expiresAt: number): Promise<T> {
+/** A wallet that never answers ends with the number. Counted here, because the phone's clock may be wrong. */
+function beforeEnd<T>(answer: Promise<T>): Promise<T> {
   let timer: ReturnType<typeof setTimeout>;
   const over = new Promise<never>((_, reject) => {
-    // By the page's own clock, which may differ from the server's; never longer than the 5 minutes.
-    timer = setTimeout(() => reject(new SignInFailure("number_expired")), Math.min(Math.max(expiresAt - deps.now(), 0), 5 * 60_000));
+    timer = setTimeout(() => reject(new SignInFailure("number_expired")), NUMBER_TTL_MS);
   });
   return Promise.race([answer, over]).finally(() => clearTimeout(timer));
 }

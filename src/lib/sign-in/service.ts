@@ -34,7 +34,7 @@ export function startSignIn(deps: SignInDeps, body: { wallet?: unknown; secretHa
   if (!publicKeyBytes(wallet) || typeof secretHash !== "string" || !/^[\w-]{43}$/.test(secretHash)) return { error: "bad_request" };
   const { token, challenge } = issueChallenge(deps.secret, { wallet: wallet as string, secretHash, site, now: deps.now() });
   const number = numberOf(token);
-  return { challenge: token, number, text: signInText({ ...challenge, number }), expiresAt: challenge.expiresAt };
+  return { challenge: token, number, text: signInText({ ...challenge, number }) };
 }
 
 export interface FinishBody {

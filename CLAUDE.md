@@ -131,3 +131,12 @@ pnpm daily-growth
 - Agent names are unique game-wide (`levelup_agents_name_key`): `/api/summon` answers 409 `name_taken`, and the whole summon (payment record included) rolls back, so the player can retry with the same payment.
 - Still open: no API verifies wallet ownership. Routes trust the `walletAddress` in the request, so anyone can act as any player (within the game's rules). Fixing it needs wallet-signed sessions.
 - Migrations can be applied from this machine through the Supabase Management API with the CLI's login token (project `zfkfzttxgnbpgxvaxwxu`, shared with save-the-big-frog; this game's tables use the `levelup_` prefix).
+
+## Sign-in try
+
+- One question: can a player with today's phone app on a Seeker sign in once a month? Page `/sign-in-test`, reached by five quick taps on the version text of the start page (`VersionText`); nothing links to it. **No other route asks for the pass yet.**
+- Code: `src/lib/sign-in/*` (`flow.ts` + `messages.ts` + `transaction.ts` page side; `service.ts`, `chain.ts`, `tokens.ts`, `http.ts` server side), routes `/api/sign-in/{start,finish,session}`, `useSignInTry`, `SignInTry`. No table.
+- `SIGN_IN_SECRET` (server only, 32+ characters) signs the number and the pass. Missing or short: "not set up yet". A new value ends all passes.
+- Two ways: wallets with `signMessage` sign a text; the phone app sends 1 lamport from the wallet to itself with memo `levelup:signin:<number>`, and the server finds it on Solana (by signature, or by memo when the app stays silent).
+- The memo is public. The page makes a secret, sends only its hash first, and gives the secret with the last request; never give a pass without checking it. `checkSignInTx` refuses every instruction except fee settings, the self-transfer and the memo.
+- The pass is the cookie `__Host-levelup_pass` (HttpOnly, Secure, Lax, 30 days) with wallet and end date. Signing out only removes the cookie: there is no list of passes to cancel one.
