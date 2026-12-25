@@ -19,7 +19,7 @@ export function HpBar({ name, hp, maxHp, align = "left", floater, compact }: HpB
   const pct = maxHp > 0 ? Math.max(0, Math.min(100, (hp / maxHp) * 100)) : 0;
   return (
     <div className="relative">
-      <div className={`flex justify-between font-mono ${compact ? "text-[9px]" : "text-[11px]"} mb-0.5 ${align === "right" ? "flex-row-reverse" : ""}`}>
+      <div className={`flex justify-between font-mono ${compact ? "text-[11px]" : "text-[11px]"} mb-0.5 ${align === "right" ? "flex-row-reverse" : ""}`}>
         <span className="text-white font-bold truncate">{name}</span>
         <span className="text-gray-400">{Math.round(hp).toLocaleString()} HP</span>
       </div>

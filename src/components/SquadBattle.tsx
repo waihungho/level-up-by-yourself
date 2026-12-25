@@ -121,13 +121,13 @@ export function SquadBattle({ sessionId, initialState, attackers, defenders, wal
       <div className="grid grid-cols-2 gap-4 items-end">
         <FighterColumn agent={meAgent} hp={display?.attacker ?? shown.hp} maxHp={shown.maxHp} damage={hit?.attackerDamage} size={64}>
           <FocusPips focus={A.focus} />
-          {A.members.length > 1 && <p className="font-mono text-[10px] text-emerald-300">{synergyLabel(A.synergy)}</p>}
+          {A.members.length > 1 && <p className="font-mono text-[11px] text-emerald-300">{synergyLabel(A.synergy)}</p>}
         </FighterColumn>
         <FighterColumn agent={foeAgent} hp={display?.defender ?? foe.hp} maxHp={foe.maxHp} damage={hit?.defenderDamage} align="right" size={raid ? 96 : 64}>
           {raid ? (
-            <p className="font-mono text-[10px] text-red-300 text-right">Damage dealt: {state.damageDealt.toLocaleString()}</p>
+            <p className="font-mono text-[11px] text-red-300 text-right">Damage dealt: {state.damageDealt.toLocaleString()}</p>
           ) : (
-            <p className="font-mono text-[10px] text-rose-300 text-right">{synergyLabel(D.synergy)}</p>
+            <p className="font-mono text-[11px] text-rose-300 text-right">{synergyLabel(D.synergy)}</p>
           )}
         </FighterColumn>
       </div>

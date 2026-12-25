@@ -75,7 +75,7 @@ export function ShopItems({ items, balance, agents, walletAddress, onBalance, re
                     {item.kind === "aura" && <span className="w-3 h-3 rounded-full" style={{ background: AURA_COLORS[item.value!] }} aria-hidden="true" />}
                     <span className="font-mono text-xs font-bold text-white">{item.name}</span>
                   </div>
-                  <p className="font-mono text-[10px] text-gray-400 mt-1 flex-1">{item.description}</p>
+                  <p className="font-mono text-[11px] text-gray-400 mt-1 flex-1">{item.description}</p>
                   <button
                     type="button"
                     aria-label={`Buy ${item.name} for ${item.price} gems`}
@@ -113,7 +113,7 @@ export function ShopItems({ items, balance, agents, walletAddress, onBalance, re
                     <div className="flex justify-center">
                       <PixelSprite spriteSeed={a.spriteSeed as Record<string, number>} role={a.role} size={40} shiny={isShiny(a.id)} />
                     </div>
-                    <span className="block font-mono text-[10px] text-white truncate">{a.name}</span>
+                    <span className="block font-mono text-[11px] text-white truncate">{a.name}</span>
                   </button>
                 ))}
               </div>

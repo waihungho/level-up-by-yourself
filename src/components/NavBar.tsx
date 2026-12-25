@@ -76,7 +76,7 @@ export function NavBar() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex-1 flex flex-col items-center py-3 font-mono text-[10px] transition-colors min-w-0 ${
+                className={`flex-1 flex flex-col items-center py-3 font-mono text-[11px] transition-colors min-w-0 ${
                   active ? "text-purple-400" : "text-gray-500 hover:text-gray-300"
                 }`}
               >

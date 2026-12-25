@@ -181,7 +181,7 @@ export function SessionsCard({
           {(Object.keys(SESSIONS) as SessionKind[]).map((k) => (
             <button key={k} className={`${button} bg-indigo-700 hover:bg-indigo-600 text-white py-3`} disabled={busy} onClick={() => onStart(k)}>
               {k === "focus" ? "🎯" : "🧘"} {SESSIONS[k].label} {SESSIONS[k].minutes} min
-              <span className="block font-normal text-[10px] text-indigo-200">
+              <span className="block font-normal text-[11px] text-indigo-200">
                 +{SESSIONS[k].points} {SESSIONS[k].category}
               </span>
             </button>

@@ -17,7 +17,7 @@ export function TrophyBadges({ trophies }: { trophies: { tier: TrophyTier }[] })
           key={t.tier}
           aria-label={`${t.n} ${t.name} ${t.n === 1 ? "trophy" : "trophies"}`}
           title={`${t.name} (raid)`}
-          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border font-mono text-[10px] ${t.style}`}
+          className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded border font-mono text-[11px] ${t.style}`}
         >
           {t.icon} {t.n}
         </span>

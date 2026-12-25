@@ -42,7 +42,7 @@ export function ExpeditionSlot({ index, expedition, agent, now, claiming, onClai
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline justify-between gap-2">
           <span className="font-mono text-sm font-bold text-white truncate">{name}</span>
-          <span className="font-mono text-[10px] text-gray-500 shrink-0">{expedition.durationH}h trip</span>
+          <span className="font-mono text-[11px] text-gray-500 shrink-0">{expedition.durationH}h trip</span>
         </div>
         {ready ? (
           <p className="font-mono text-xs text-amber-300 mt-0.5">Back with loot!</p>
@@ -55,7 +55,7 @@ export function ExpeditionSlot({ index, expedition, agent, now, claiming, onClai
           <div className={`h-full ${ready ? "bg-amber-400" : "bg-sky-500"}`} style={{ width: `${progress}%` }} />
         </div>
         {!ready && (
-          <p className="font-mono text-[10px] text-gray-500 mt-1">
+          <p className="font-mono text-[11px] text-gray-500 mt-1">
             💎 {base.gems}
             {base.ticketChance > 0 && ` · ${Math.round(base.ticketChance * 100)}% 🎟`} · stats
           </p>

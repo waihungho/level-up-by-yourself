@@ -26,7 +26,7 @@ export function ExpeditionAgentList({ agents, awayIds, slotsFull, busy, onStart 
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-mono text-xs font-bold text-white truncate">{a.name}</p>
-              <p className="font-mono text-[10px] text-gray-500 truncate">{away ? "On an expedition" : a.roleTitle}</p>
+              <p className="font-mono text-[11px] text-gray-500 truncate">{away ? "On an expedition" : a.roleTitle}</p>
             </div>
             <div className="flex gap-1.5 shrink-0" role="group" aria-label={`Send ${a.name}`}>
               {EXPEDITION_DURATIONS.map((h) => (

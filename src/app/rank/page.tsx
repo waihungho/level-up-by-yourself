@@ -124,11 +124,11 @@ export default function RankPage() {
         <div className="flex justify-center gap-6 mb-6">
           <div className="text-center">
             <div className="font-mono font-bold text-lg text-white">{rankings?.totalPlayers ?? 0}</div>
-            <div className="font-mono text-[10px] text-gray-500">Total Players</div>
+            <div className="font-mono text-[11px] text-gray-500">Total Players</div>
           </div>
           <div className="text-center">
             <div className="font-mono font-bold text-lg text-white">{rankings?.totalAgents ?? 0}</div>
-            <div className="font-mono text-[10px] text-gray-500">Total Agents</div>
+            <div className="font-mono text-[11px] text-gray-500">Total Agents</div>
           </div>
         </div>
       )}
@@ -225,7 +225,7 @@ export default function RankPage() {
                 <span className="flex-1 font-mono text-[11px] text-gray-400 truncate">{shortWallet(row.playerId)}</span>
                 <div className="text-right">
                   <div className="font-mono text-sm font-bold text-emerald-300">{row.rating}</div>
-                  <div className="font-mono text-[10px]">
+                  <div className="font-mono text-[11px]">
                     <span className="text-green-400">{row.wins}W</span>
                     <span className="text-gray-600"> - </span>
                     <span className="text-red-400">{row.losses}L</span>
@@ -307,28 +307,28 @@ export default function RankPage() {
                         {agent.name}
                       </span>
                       <span
-                        className={`text-[9px] px-1.5 py-0.5 rounded font-mono ${ROLE_BADGE[agent.role]}`}
+                        className={`text-[11px] px-1.5 py-0.5 rounded font-mono ${ROLE_BADGE[agent.role]}`}
                       >
                         {agent.role}
                       </span>
                       {isOwn && (
-                        <span className="text-[9px] px-1.5 py-0.5 rounded font-mono bg-purple-800 text-purple-300">
+                        <span className="text-[11px] px-1.5 py-0.5 rounded font-mono bg-purple-800 text-purple-300">
                           YOU
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-2 mt-0.5">
-                      <span className="font-mono text-[10px] text-gray-500">
+                      <span className="font-mono text-[11px] text-gray-500">
                         {shortWallet(agent.playerId)}
                       </span>
                       {titles[agent.playerId] && (
-                        <span className="font-mono text-[9px] px-1 rounded bg-yellow-900/40 text-yellow-300 border border-yellow-700/50">
+                        <span className="font-mono text-[11px] px-1 rounded bg-yellow-900/40 text-yellow-300 border border-yellow-700/50">
                           {titleLabel(titles[agent.playerId])}
                         </span>
                       )}
                       <span className="text-gray-700">·</span>
                       <span
-                        className={`font-mono text-[10px] ${CATEGORY_COLORS[topCategory]}`}
+                        className={`font-mono text-[11px] ${CATEGORY_COLORS[topCategory]}`}
                       >
                         Best: {topCategory}
                       </span>
@@ -340,7 +340,7 @@ export default function RankPage() {
                     <div className="font-mono font-bold text-white text-sm">
                       {Math.round(agent.totalAbility)}
                     </div>
-                    <div className="font-mono text-[10px] text-gray-500">
+                    <div className="font-mono text-[11px] text-gray-500">
                       AP
                     </div>
                   </div>
@@ -350,8 +350,8 @@ export default function RankPage() {
                     const stat = agent.pvp;
                     if (!stat || (stat.wins === 0 && stat.losses === 0)) return (
                       <div className="shrink-0 text-right ml-2">
-                        <div className="font-mono text-[10px] text-gray-600">—</div>
-                        <div className="font-mono text-[10px] text-gray-600">W-L</div>
+                        <div className="font-mono text-[11px] text-gray-600">—</div>
+                        <div className="font-mono text-[11px] text-gray-600">W-L</div>
                       </div>
                     );
                     return (
@@ -361,7 +361,7 @@ export default function RankPage() {
                           <span className="text-gray-600"> - </span>
                           <span className="text-red-400">{stat.losses}L</span>
                         </div>
-                        <div className="font-mono text-[10px] text-gray-500">PvP</div>
+                        <div className="font-mono text-[11px] text-gray-500">PvP</div>
                       </div>
                     );
                   })()}

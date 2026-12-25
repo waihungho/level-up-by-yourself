@@ -49,7 +49,7 @@ export default function SummonPage() {
         <div className="space-y-4">
           {/* Option 1: Wait */}
           <div className="bg-gray-900 border border-gray-800 rounded-lg p-6 text-center">
-            <p className="text-[10px] font-mono text-gray-500 tracking-wider uppercase mb-2">Option 1</p>
+            <p className="text-[11px] font-mono text-gray-500 tracking-wider uppercase mb-2">Option 1</p>
             <h2 className="text-lg font-mono font-bold text-white mb-3">Wait for Free Summon</h2>
             <p className="text-gray-400 font-mono text-xs mb-4">
               Free summon every {SUMMON_COOLDOWN_DAYS} days
@@ -69,7 +69,7 @@ export default function SummonPage() {
                       {String(value).padStart(2, "0")}
                     </span>
                   </div>
-                  <span className="text-[9px] font-mono text-gray-600 mt-1 tracking-wider">{label}</span>
+                  <span className="text-[11px] font-mono text-gray-600 mt-1 tracking-wider">{label}</span>
                 </div>
               ))}
             </div>
@@ -84,7 +84,7 @@ export default function SummonPage() {
 
           {/* Option 2: Pay SOL */}
           <div className="bg-gray-900 border border-purple-900/30 rounded-lg p-6 text-center">
-            <p className="text-[10px] font-mono text-gray-500 tracking-wider uppercase mb-2">Option 2</p>
+            <p className="text-[11px] font-mono text-gray-500 tracking-wider uppercase mb-2">Option 2</p>
             <h2 className="text-lg font-mono font-bold text-white mb-2">Pay to Summon Now</h2>
             <p className="text-gray-400 font-mono text-sm mb-4">
               Skip the cooldown and summon immediately

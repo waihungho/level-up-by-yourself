@@ -110,7 +110,7 @@ export function SquadArena({ walletAddress, onAgentsChanged }: { walletAddress: 
                 <div key={agentId} className="bg-gray-900 border border-gray-800 rounded px-3 py-2 flex flex-wrap gap-1.5 items-center">
                   <span className="font-mono text-xs text-gray-400">{agent?.name}:</span>
                   {Object.entries(g).map(([dim, delta]) => (
-                    <span key={dim} className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-green-900/50 text-green-400 border border-green-800">
+                    <span key={dim} className="px-1.5 py-0.5 rounded text-[11px] font-mono bg-green-900/50 text-green-400 border border-green-800">
                       +{Number(delta).toFixed(1)} {dimName(dim)}
                     </span>
                   ))}
@@ -161,7 +161,7 @@ export function SquadArena({ walletAddress, onAgentsChanged }: { walletAddress: 
           <div className="grid grid-cols-3 gap-2">
             {view.squad.map((a, i) => (
               <div key={a.id} className="border border-gray-700 rounded-lg p-2 text-center">
-                <p className="font-mono text-[9px] text-gray-500">{["Lead", "Second", "Anchor"][i]}</p>
+                <p className="font-mono text-[11px] text-gray-500">{["Lead", "Second", "Anchor"][i]}</p>
                 <div className="flex justify-center">
                   <PixelSprite spriteSeed={a.spriteSeed as Record<string, number>} role={a.role} size={44} shiny={isShiny(a.id)} />
                 </div>
@@ -175,7 +175,7 @@ export function SquadArena({ walletAddress, onAgentsChanged }: { walletAddress: 
               Rating {view.stats.rating} · {view.stats.wins}W-{view.stats.losses}L
             </span>
           </div>
-          {!view.saved && <p className="font-mono text-[10px] text-gray-500 text-center">Auto-picked your strongest 3. Customize it in the squad builder.</p>}
+          {!view.saved && <p className="font-mono text-[11px] text-gray-500 text-center">Auto-picked your strongest 3. Customize it in the squad builder.</p>}
           <div className="flex flex-col items-center gap-2">
             <button
               type="button"

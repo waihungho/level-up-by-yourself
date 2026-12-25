@@ -135,7 +135,7 @@ export function SeasonPass({ walletAddress, pay, retryDelayMs }: SeasonPassProps
       {message && (
         <>
           {message.text}
-          {message.signature && <code className="block mt-1 break-all select-all text-[10px] text-gray-300">{message.signature}</code>}
+          {message.signature && <code className="block mt-1 break-all select-all text-[11px] text-gray-300">{message.signature}</code>}
         </>
       )}
     </div>
@@ -227,7 +227,7 @@ export function SeasonPass({ walletAddress, pay, retryDelayMs }: SeasonPassProps
           {busy ? "Working…" : claimAllCount > 0 ? `Claim all (${claimAllCount})` : "Nothing to claim yet"}
         </button>
         {pending.length > claimAllCount && (
-          <p className="font-mono text-[10px] text-gray-500">Raid Ticket tiers (use them the same day) and a title swap are claimed one by one below.</p>
+          <p className="font-mono text-[11px] text-gray-500">Raid Ticket tiers (use them the same day) and a title swap are claimed one by one below.</p>
         )}
       </div>
 

@@ -95,7 +95,7 @@ export default function SquadBuilderPage() {
                 onClick={() => a && toggle(a.id)}
                 className={`border rounded-lg p-3 text-center min-h-[110px] ${a ? "border-emerald-500 bg-emerald-900/20" : "border-dashed border-gray-700"}`}
               >
-                <p className="font-mono text-[10px] text-gray-500">{SLOT_NAMES[i]}</p>
+                <p className="font-mono text-[11px] text-gray-500">{SLOT_NAMES[i]}</p>
                 {a ? (
                   <>
                     <div className="flex justify-center">
@@ -125,7 +125,7 @@ export default function SquadBuilderPage() {
                     <PixelSprite spriteSeed={a.spriteSeed as Record<string, number>} role={a.role} size={40} shiny={isShiny(a.id)} />
                   </div>
                   <p className="font-mono text-[11px] truncate">{a.name}</p>
-                  <p className="font-mono text-[9px] text-gray-500">{a.role}</p>
+                  <p className="font-mono text-[11px] text-gray-500">{a.role}</p>
                 </button>
               );
             })}

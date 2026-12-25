@@ -267,7 +267,7 @@ export default function BattlePage() {
           return (
             <span
               key={dimId}
-              className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-green-900/50 text-green-400 border border-green-800"
+              className="inline-flex items-center px-1.5 py-0.5 rounded text-[11px] font-mono bg-green-900/50 text-green-400 border border-green-800"
             >
               +{delta.toFixed(1)} {name}
             </span>
@@ -328,7 +328,7 @@ export default function BattlePage() {
             {/* Opponent identity */}
             <p className="text-center font-mono text-xs text-gray-400">
               vs <span className="text-white font-bold">{pvpOpponent.name}</span>
-              <span className={`ml-2 inline-block px-1.5 py-0.5 rounded text-[10px] font-mono ${ROLE_BADGE[pvpOpponent.role]}`}>
+              <span className={`ml-2 inline-block px-1.5 py-0.5 rounded text-[11px] font-mono ${ROLE_BADGE[pvpOpponent.role]}`}>
                 {pvpOpponent.role}
               </span>
             </p>
@@ -448,10 +448,10 @@ export default function BattlePage() {
                     />
                   </div>
                   <p className="font-mono text-xs font-bold text-white truncate">{agent.name}</p>
-                  <span className={`inline-block mt-1 text-[10px] px-1.5 py-0.5 rounded font-mono ${ROLE_BADGE[agent.role]}`}>
+                  <span className={`inline-block mt-1 text-[11px] px-1.5 py-0.5 rounded font-mono ${ROLE_BADGE[agent.role]}`}>
                     {agent.role}
                   </span>
-                  <p className={`font-mono text-[10px] mt-1 ${disabled ? "text-red-400" : "text-gray-500"}`}>
+                  <p className={`font-mono text-[11px] mt-1 ${disabled ? "text-red-400" : "text-gray-500"}`}>
                     PvP: {pvpRemaining}/{pvpMax(agent.id)}
                   </p>
                 </div>
@@ -479,7 +479,7 @@ export default function BattlePage() {
               <p className="font-mono text-xs text-gray-500">Select 2 agents to spar</p>
             </div>
             <div className="text-right shrink-0">
-              <p className="font-mono text-[10px] text-gray-600">Resets in</p>
+              <p className="font-mono text-[11px] text-gray-600">Resets in</p>
               <p className="font-mono text-sm text-yellow-400">{resetTimer}</p>
             </div>
             {selected.length === 2 && (
@@ -499,7 +499,7 @@ export default function BattlePage() {
           )}
           <div className="mb-4 px-3 py-2 bg-yellow-500/5 border border-yellow-600/20 rounded-lg flex items-center gap-2">
             <span className="text-yellow-400 text-sm">⚡</span>
-            <p className="font-mono text-[10px] text-yellow-400/80">
+            <p className="font-mono text-[11px] text-yellow-400/80">
               {MAX_FIGHTS_PER_DAY} fights per day per agent — Pay {RECHARGE_COST_SOL} SOL to recharge fights instantly
             </p>
           </div>
@@ -546,7 +546,7 @@ export default function BattlePage() {
                   >
                     {/* Selection badge */}
                     {isSelected && (
-                      <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-purple-600 text-white text-[10px] font-mono font-bold flex items-center justify-center">
+                      <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-purple-600 text-white text-[11px] font-mono font-bold flex items-center justify-center">
                         {selIndex + 1}
                       </span>
                     )}
@@ -561,14 +561,14 @@ export default function BattlePage() {
                     <p className="font-mono text-xs font-bold text-white truncate">
                       {agent.name}
                     </p>
-                    <span className={`inline-block mt-1 text-[10px] px-1.5 py-0.5 rounded font-mono ${ROLE_BADGE[agent.role]}`}>
+                    <span className={`inline-block mt-1 text-[11px] px-1.5 py-0.5 rounded font-mono ${ROLE_BADGE[agent.role]}`}>
                       {agent.role}
                     </span>
-                    <p className="font-mono text-[10px] text-gray-500 mt-1">
+                    <p className="font-mono text-[11px] text-gray-500 mt-1">
                       HP: {Math.round(totalHp)}
                     </p>
                     <p
-                      className={`font-mono text-[10px] mt-0.5 ${
+                      className={`font-mono text-[11px] mt-0.5 ${
                         disabled ? "text-red-400" : "text-gray-600"
                       }`}
                     >
@@ -582,7 +582,7 @@ export default function BattlePage() {
                           handleRecharge(agent.id);
                         }}
                         disabled={recharging === agent.id}
-                        className="mt-1.5 w-full text-[9px] px-2 py-1 rounded border border-yellow-600/40 bg-yellow-500/10 text-yellow-400 font-mono font-bold hover:bg-yellow-500/20 transition-colors disabled:opacity-50"
+                        className="mt-1.5 w-full text-[11px] px-2 py-1 rounded border border-yellow-600/40 bg-yellow-500/10 text-yellow-400 font-mono font-bold hover:bg-yellow-500/20 transition-colors disabled:opacity-50"
                       >
                         {recharging === agent.id ? "Paying..." : `Recharge ${RECHARGE_COST_SOL} SOL`}
                       </button>

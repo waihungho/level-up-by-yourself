@@ -149,7 +149,7 @@ export function ExpeditionsBoard({ walletAddress, onRewardsChanged, retryDelayMs
           <h2 id="exp-slots" ref={slotsHeadingRef} tabIndex={-1} className="font-mono text-sm font-bold text-gray-200 outline-none">
             Away
           </h2>
-          <span className="font-mono text-[10px] text-gray-500">
+          <span className="font-mono text-[11px] text-gray-500">
             {expeditions.length}/{maxActive} slots
           </span>
         </div>
@@ -176,14 +176,14 @@ export function ExpeditionsBoard({ walletAddress, onRewardsChanged, retryDelayMs
           {EXPEDITION_DURATIONS.map((h) => {
             const r = EXPEDITION_REWARDS[h];
             return (
-              <li key={h} className="border border-gray-800 rounded px-2 py-1.5 font-mono text-[10px] text-gray-400 leading-tight">
+              <li key={h} className="border border-gray-800 rounded px-2 py-1.5 font-mono text-[11px] text-gray-400 leading-tight">
                 <span className="block text-xs font-bold text-white">{h}h</span>+{r.growth} stats · 💎 {r.gems}
                 {r.ticketChance > 0 && <span className="block text-amber-300">{Math.round(r.ticketChance * 100)}% 🎟 ticket</span>}
               </li>
             );
           })}
         </ul>
-        <p className="font-mono text-[10px] text-gray-500 mb-2">
+        <p className="font-mono text-[11px] text-gray-500 mb-2">
           Stats grow in the agent&apos;s role category. A Raid Ticket is +1 raid attempt on the day you claim it. Agents can still fight while away.
         </p>
         <ExpeditionAgentList agents={view.agents} awayIds={awayIds} slotsFull={slotsFull} busy={starting} onStart={start} />

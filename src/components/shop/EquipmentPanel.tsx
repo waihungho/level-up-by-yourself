@@ -68,7 +68,7 @@ export function EquipmentPanel({ agentId, role, gear, walletAddress, onUpgraded,
                   {info.icon} {info.name}
                 </span>
                 {tier && (
-                  <span className="text-[10px] px-1.5 rounded border capitalize" style={{ color: TIER_COLOR[tier], borderColor: TIER_COLOR[tier] }}>
+                  <span className="text-[11px] px-1.5 rounded border capitalize" style={{ color: TIER_COLOR[tier], borderColor: TIER_COLOR[tier] }}>
                     {tier}
                   </span>
                 )}

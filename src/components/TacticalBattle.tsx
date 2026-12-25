@@ -117,7 +117,7 @@ export function TacticalBattle({ sessionId, initialState, attacker, defender, wa
       <RoundLog rounds={state.rounds} attackerName={attacker.name} defenderName={defender.name} />
 
       <div className="flex justify-center">
-        <button type="button" onClick={() => setTutorialStep(0)} className="font-mono text-[10px] text-gray-600 underline">
+        <button type="button" onClick={() => setTutorialStep(0)} className="font-mono text-[11px] text-gray-600 underline">
           How do counters work?
         </button>
       </div>
@@ -125,7 +125,7 @@ export function TacticalBattle({ sessionId, initialState, attacker, defender, wa
       {tutorialStep !== null && (
         <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="tactical-tutorial-title">
           <div className="bg-gray-900 border border-gray-700 rounded-xl p-5 max-w-sm w-full space-y-3">
-            <p className="font-mono text-[10px] text-gray-500">How tactical battles work · {tutorialStep + 1}/{TUTORIAL.length}</p>
+            <p className="font-mono text-[11px] text-gray-500">How tactical battles work · {tutorialStep + 1}/{TUTORIAL.length}</p>
             <h3 id="tactical-tutorial-title" className="font-mono font-bold text-white">{TUTORIAL[tutorialStep].title}</h3>
             {tutorialStep === 1 && (
               <div className="flex justify-center">

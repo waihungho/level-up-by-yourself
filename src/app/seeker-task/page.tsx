@@ -120,7 +120,7 @@ export default function SeekerTaskPage() {
     <main className="min-h-screen bg-gray-950 text-white p-6 pb-32 max-w-2xl mx-auto space-y-8">
       {/* Header */}
       <div>
-        <p className="text-[10px] font-mono text-green-400/60 tracking-[0.2em] uppercase mb-1">
+        <p className="text-[11px] font-mono text-green-400/60 tracking-[0.2em] uppercase mb-1">
           On-Chain Missions
         </p>
         <h1 className="text-2xl font-bold font-mono">
@@ -142,7 +142,7 @@ export default function SeekerTaskPage() {
         {/* Progress (during mission) */}
         {running && (
           <div className="space-y-3 bg-black/30 rounded-lg p-4 border border-green-900/20">
-            <div className="flex justify-between text-[10px] font-mono">
+            <div className="flex justify-between text-[11px] font-mono">
               <span className="text-gray-500">PROGRESS</span>
               <span className="text-green-400 font-bold">{completed}/{TOTAL_TXS}</span>
             </div>
@@ -170,7 +170,7 @@ export default function SeekerTaskPage() {
           {running ? `MISSION IN PROGRESS... ${completed}/${TOTAL_TXS}` : "LAUNCH MISSION"}
         </button>
 
-        <p className="text-[10px] font-mono text-gray-600 text-center">
+        <p className="text-[11px] font-mono text-gray-600 text-center">
           {TOTAL_TXS} transactions x {SOL_PER_TX} SOL = {(TOTAL_TXS * SOL_PER_TX).toFixed(3)} SOL total
         </p>
       </div>

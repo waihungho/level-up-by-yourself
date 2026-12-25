@@ -28,7 +28,7 @@ export function PassTierList({ season, tiers, reached, premium, claimed, titleWo
 
   return (
     <section aria-label="Tiers">
-      <div className="grid grid-cols-[2.5rem_1fr_1fr] gap-2 px-1 mb-1 font-mono text-[10px] uppercase tracking-wide text-gray-500">
+      <div className="grid grid-cols-[2.5rem_1fr_1fr] gap-2 px-1 mb-1 font-mono text-[11px] uppercase tracking-wide text-gray-500">
         <span>Tier</span>
         <span>Free</span>
         <span className="text-amber-300/80">Premium</span>
@@ -54,7 +54,7 @@ export function PassTierList({ season, tiers, reached, premium, claimed, titleWo
                   return (
                     <div key={track} className={`${base} border border-gray-800 bg-gray-900/60 text-gray-500`}>
                       <span className="block">✓ Claimed</span>
-                      <span className="block text-[10px] line-through">{text}</span>
+                      <span className="block text-[11px] line-through">{text}</span>
                     </div>
                   );
                 }
@@ -95,7 +95,7 @@ export function PassTierList({ season, tiers, reached, premium, claimed, titleWo
                       }`}
                     >
                       <span className="block">Claim</span>
-                      <span className="block text-[10px] font-normal text-gray-200">{text}</span>
+                      <span className="block text-[11px] font-normal text-gray-200">{text}</span>
                     </button>
                   );
                 }
@@ -107,7 +107,7 @@ export function PassTierList({ season, tiers, reached, premium, claimed, titleWo
                     }`}
                   >
                     <span className="block">{owned ? "🔒" : "🔒 Premium"}</span>
-                    <span className="block text-[10px]">{text}</span>
+                    <span className="block text-[11px]">{text}</span>
                   </div>
                 );
               })}

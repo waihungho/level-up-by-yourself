@@ -31,7 +31,7 @@ export function RaidRewards({ weakness, myRank }: { weakness: Category; myRank: 
           );
         })}
       </ul>
-      <p className="font-mono text-[10px] text-gray-500 mt-2 leading-relaxed">
+      <p className="font-mono text-[11px] text-gray-500 mt-2 leading-relaxed">
         🗡 Last hit: +{LAST_HIT_ABILITY} Ability and a Slayer trophy. Top 10 earn a trophy. {weakness} growth goes to every agent in your
         squad. If the boss escapes, everyone gets {EXPIRED_REWARD_FACTOR * 100}%.
       </p>

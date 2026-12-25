@@ -246,12 +246,12 @@ export function BattlePlayback({
             <p className="font-mono text-xs font-bold text-white mt-1 truncate">
               {attacker.name}
             </p>
-            <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-mono bg-gray-800 text-gray-400">
+            <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[11px] font-mono bg-gray-800 text-gray-400">
               {attacker.role}
             </span>
             {/* HP bar */}
             <div className="mt-1 px-1">
-              <div className="flex justify-between text-[10px] font-mono text-gray-500 mb-0.5">
+              <div className="flex justify-between text-[11px] font-mono text-gray-500 mb-0.5">
                 <span>HP</span>
                 <span>
                   {Math.round(currentAttackerHp)}/{Math.round(attackerMaxHp)}
@@ -322,12 +322,12 @@ export function BattlePlayback({
             <p className="font-mono text-xs font-bold text-white mt-1 truncate">
               {defender.name}
             </p>
-            <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[10px] font-mono bg-gray-800 text-gray-400">
+            <span className="inline-block mt-0.5 px-2 py-0.5 rounded text-[11px] font-mono bg-gray-800 text-gray-400">
               {defender.role}
             </span>
             {/* HP bar */}
             <div className="mt-1 px-1">
-              <div className="flex justify-between text-[10px] font-mono text-gray-500 mb-0.5">
+              <div className="flex justify-between text-[11px] font-mono text-gray-500 mb-0.5">
                 <span>HP</span>
                 <span>
                   {Math.round(currentDefenderHp)}/{Math.round(defenderMaxHp)}
@@ -358,7 +358,7 @@ export function BattlePlayback({
                 key={round.roundNumber}
                 className="bg-gray-800/60 border border-gray-700/50 rounded px-2 py-1.5 animate-fadeIn"
               >
-                <div className="flex items-center gap-2 font-mono text-[10px]">
+                <div className="flex items-center gap-2 font-mono text-[11px]">
                   <span className="font-bold text-purple-400 bg-purple-900/30 px-1 py-0.5 rounded shrink-0">
                     R{round.roundNumber}
                   </span>

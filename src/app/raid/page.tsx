@@ -178,7 +178,7 @@ export default function RaidPage() {
               >
                 {starting ? "Charging…" : `ATTACK ⚔ (${view.attemptsLeft ?? 0}/${view.maxAttempts ?? 3} today)`}
               </button>
-              <p className="font-mono text-[10px] text-gray-500">10 rounds per attempt · Guard the ULTIMATE · strike the weakness</p>
+              <p className="font-mono text-[11px] text-gray-500">10 rounds per attempt · Guard the ULTIMATE · strike the weakness</p>
               {startError && <p className="font-mono text-xs text-red-400">{startError}</p>}
             </div>
           ) : (
@@ -190,7 +190,7 @@ export default function RaidPage() {
           <section className="bg-gray-900 border border-gray-800 rounded-lg p-4">
             <div className="flex justify-between items-baseline mb-1">
               <h2 className="font-mono font-bold text-sm">Top damage</h2>
-              <span className="font-mono text-[10px] text-gray-500">{view.participants ?? 0} raiders</span>
+              <span className="font-mono text-[11px] text-gray-500">{view.participants ?? 0} raiders</span>
             </div>
             <p className="font-mono text-xs text-gray-400 mb-2">
               Total raid damage: <span className="text-red-300 font-bold">{totalDamage.toLocaleString()}</span>
@@ -208,7 +208,7 @@ export default function RaidPage() {
                       </span>
                       {c.label || "Raider"}
                       {view.titles?.[c.playerId] && (
-                        <span className="ml-1 px-1 rounded text-[9px] bg-yellow-900/40 text-yellow-300 border border-yellow-700/50">
+                        <span className="ml-1 px-1 rounded text-[11px] bg-yellow-900/40 text-yellow-300 border border-yellow-700/50">
                           {titleLabel(view.titles[c.playerId])}
                         </span>
                       )}

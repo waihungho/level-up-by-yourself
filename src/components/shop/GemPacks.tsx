@@ -74,7 +74,7 @@ export function GemPacks({ walletAddress, pay, onBalance, retryDelayMs = 3000 }:
       {message && (
         <div role="status" className={`mt-2 font-mono text-xs ${message.ok ? "text-emerald-300" : "text-red-300"}`}>
           {message.text}
-          {message.signature && <code className="block mt-1 break-all select-all text-[10px] text-gray-300">{message.signature}</code>}
+          {message.signature && <code className="block mt-1 break-all select-all text-[11px] text-gray-300">{message.signature}</code>}
         </div>
       )}
     </section>

@@ -54,12 +54,12 @@ export default function TransactionProgress({ state }: { state: TxProgressState 
             {ICONS[step.status]}
           </span>
           <div className="flex-1 min-w-0">
-            <div className={`text-[10px] font-bold leading-4 ${LABEL_COLORS[step.status]}`}>
+            <div className={`text-[11px] font-bold leading-4 ${LABEL_COLORS[step.status]}`}>
               {step.label}
             </div>
             {step.detail && (
               <div
-                className={`text-[8px] mt-0.5 break-all ${
+                className={`text-[11px] mt-0.5 break-all ${
                   step.status === "error" ? "text-red-300" : "text-gray-500"
                 }`}
               >
@@ -69,7 +69,7 @@ export default function TransactionProgress({ state }: { state: TxProgressState 
           </div>
         </div>
       ))}
-      <div className="text-[8px] text-gray-700 mt-2 text-right">{elapsed}s elapsed</div>
+      <div className="text-[11px] text-gray-700 mt-2 text-right">{elapsed}s elapsed</div>
     </div>
   );
 }
