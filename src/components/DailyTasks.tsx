@@ -5,7 +5,8 @@ import { DAILY_TASKS } from "@/lib/constants";
 import { completeTask, getCompletedTasksToday } from "@/lib/db";
 import { isSupabaseConfigured } from "@/lib/supabase";
 
-export function DailyTasks() {
+/** Today's task state and the action that completes one (shared by both looks of the list). */
+export function useDailyTasks() {
   const { player, refreshPlayer } = useGame();
   const [completedTasks, setCompletedTasks] = useState<string[]>([]);
   const [completing, setCompleting] = useState<string | null>(null);
@@ -51,6 +52,11 @@ export function DailyTasks() {
     }
   };
 
+  return { player, completedTasks, completing, error, handleComplete };
+}
+
+export function DailyTasks() {
+  const { player, completedTasks, completing, error, handleComplete } = useDailyTasks();
   if (!player) return null;
 
   return (

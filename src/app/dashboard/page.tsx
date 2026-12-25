@@ -17,6 +17,8 @@ import { EventBanner } from "@/components/EventBanner";
 import { GemChip } from "@/components/GemChip";
 import { checkInOncePerDay } from "@/lib/pass/checkin-client";
 import { CherryLegalLinks } from "@/components/CherryLegalLinks";
+import { DashboardV2 } from "@/components/dashboard/DashboardV2";
+import { useLook } from "@/lib/look";
 
 const DONATION_SOL = 0.05;
 
@@ -24,6 +26,7 @@ export default function Dashboard() {
   const { player, agents, loading } = useGame();
   const { publicKey, connected, sendTransaction, connection } = useUnifiedWallet();
   const router = useRouter();
+  const look = useLook();
   const [donating, setDonating] = useState(false);
   const [donateStatus, setDonateStatus] = useState<"idle" | "success" | "error">("idle");
 
@@ -65,7 +68,19 @@ export default function Dashboard() {
 
   if (!player) return null;
 
-  const walletShort = player.walletAddress.slice(0, 4) + "..." + player.walletAddress.slice(-4);
+  // TEMPORARY: candidate looks render the new dashboard; without one, today's dashboard below.
+  if (look) {
+    return (
+      <DashboardV2
+        look={look}
+        connected={connected}
+        donating={donating}
+        donateStatus={donateStatus}
+        donationSol={DONATION_SOL}
+        onDonate={handleDonate}
+      />
+    );
+  }
 
   return (
     <main className="min-h-screen bg-gray-950 text-white p-6 pb-32 max-w-2xl mx-auto">

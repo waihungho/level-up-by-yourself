@@ -1,0 +1,398 @@
+/*
+ * The game's look lives here: colours, type, corners, shadows and the shared pieces
+ * (page, card, button, chip, tile). Screens use the `lu-*` classes and the `lu-*` colour
+ * utilities, so changing the look means changing the tokens below and nothing else.
+ *
+ * TEMPORARY: three candidate looks (a, b, c) are switchable through `html[data-look]`
+ * while the owner chooses. Once chosen, the winner's tokens move to `:root` and the
+ * other two blocks are deleted.
+ */
+
+:root {
+  --lu-font-display: var(--font-geist-sans), system-ui, sans-serif;
+  --lu-font-body: var(--font-geist-sans), system-ui, sans-serif;
+  --lu-bg: #0b0b12;
+  --lu-bg-image: none;
+  --lu-surface: #15151f;
+  --lu-surface-2: #1f1f2c;
+  --lu-line: #2d2d3d;
+  --lu-ink: #f5f5fa;
+  --lu-dim: #a5a5b8;
+  --lu-accent: #a78bfa;
+  --lu-accent-ink: #14082e;
+  --lu-accent-lip: #6d4fd1;
+  --lu-accent-2: #fbbf24;
+  --lu-good: #4ade80;
+  --lu-bad: #f87171;
+  --lu-gem: #7dd3fc;
+  --lu-radius: 14px;
+  --lu-radius-btn: 12px;
+  --lu-border-w: 1px;
+  --lu-card-shadow: none;
+  --lu-lip: 3px;
+  --lu-btn-line: var(--lu-line);
+  --lu-btn-lip: #0a0a12;
+  --lu-nav-bg: var(--lu-surface);
+  --lu-display-weight: 700;
+  --lu-display-spacing: 0;
+}
+
+/* ---------- A · Lantern Camp: warm storybook night ---------- */
+html[data-look="a"] {
+  --lu-font-display: var(--font-fredoka), system-ui, sans-serif;
+  --lu-font-body: var(--font-nunito), system-ui, sans-serif;
+  --lu-bg: #1a1430;
+  --lu-bg-image: linear-gradient(180deg, #2b1e4d 0, #1a1430 420px);
+  --lu-surface: #2a2148;
+  --lu-surface-2: #382c5e;
+  --lu-line: #4b3d78;
+  --lu-ink: #fff4e0;
+  --lu-dim: #c3b8e0;
+  --lu-accent: #ffb547;
+  --lu-accent-ink: #3a2206;
+  --lu-accent-lip: #c47a12;
+  --lu-accent-2: #ff8a7a;
+  --lu-good: #6fe3b4;
+  --lu-bad: #ff8a8a;
+  --lu-gem: #9fdcff;
+  --lu-radius: 20px;
+  --lu-radius-btn: 16px;
+  --lu-border-w: 1px;
+  --lu-card-shadow: 0 3px 0 rgba(10, 6, 26, 0.45);
+  --lu-lip: 4px;
+  --lu-btn-line: #5a4a8c;
+  --lu-btn-lip: #1c1436;
+  --lu-nav-bg: #231a40;
+  --lu-display-weight: 600;
+}
+
+/* ---------- B · Sunny Meadow: bright sticker-book day ---------- */
+html[data-look="b"] {
+  --lu-font-display: var(--font-baloo), system-ui, sans-serif;
+  --lu-font-body: var(--font-nunito), system-ui, sans-serif;
+  --lu-bg: #fff5df;
+  --lu-bg-image: linear-gradient(180deg, #ffe9b8 0, #fff5df 360px);
+  --lu-surface: #ffffff;
+  --lu-surface-2: #fff0cf;
+  --lu-line: #2b2440;
+  --lu-ink: #2b2440;
+  --lu-dim: #625a7c;
+  --lu-accent: #7c5cff;
+  --lu-accent-ink: #ffffff;
+  --lu-accent-lip: #2b2440;
+  --lu-accent-2: #ff8a3d;
+  --lu-good: #14935c;
+  --lu-bad: #d63a3a;
+  --lu-gem: #2f7fe0;
+  --lu-radius: 20px;
+  --lu-radius-btn: 16px;
+  --lu-border-w: 2px;
+  --lu-card-shadow: 0 4px 0 #2b2440;
+  --lu-lip: 4px;
+  --lu-btn-line: #2b2440;
+  --lu-btn-lip: #2b2440;
+  --lu-nav-bg: #ffffff;
+  --lu-display-weight: 700;
+}
+
+/* ---------- C · Pixel Arcade: crisp retro console ---------- */
+html[data-look="c"] {
+  --lu-font-display: var(--font-pixelify), ui-monospace, monospace;
+  --lu-font-body: var(--font-nunito), system-ui, sans-serif;
+  --lu-bg: #0b1024;
+  --lu-bg-image: linear-gradient(180deg, #151d45 0, #0b1024 380px);
+  --lu-surface: #141b3a;
+  --lu-surface-2: #1e2853;
+  --lu-line: #3d4d94;
+  --lu-ink: #eef2ff;
+  --lu-dim: #a9b5e6;
+  --lu-accent: #ffd447;
+  --lu-accent-ink: #2a1d00;
+  --lu-accent-lip: #b8860b;
+  --lu-accent-2: #4de8ff;
+  --lu-good: #5dffa0;
+  --lu-bad: #ff7d8f;
+  --lu-gem: #4de8ff;
+  --lu-radius: 4px;
+  --lu-radius-btn: 4px;
+  --lu-border-w: 2px;
+  --lu-card-shadow: 4px 4px 0 #050816;
+  --lu-lip: 4px;
+  --lu-btn-line: #5466b8;
+  --lu-btn-lip: #050816;
+  --lu-nav-bg: #101736;
+  --lu-display-weight: 600;
+  --lu-display-spacing: 0.02em;
+}
+
+html[data-look] body {
+  background: var(--lu-bg);
+}
+
+/* ---------- Shared pieces ---------- */
+
+.lu-page {
+  min-height: 100vh;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 16px 16px calc(104px + env(safe-area-inset-bottom));
+  color: var(--lu-ink);
+  font-family: var(--lu-font-body);
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* Full-width backdrop behind the centred column (the column itself stays 42rem). */
+.lu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--lu-bg);
+  background-image: var(--lu-bg-image);
+  background-repeat: no-repeat;
+}
+
+.lu-display {
+  font-family: var(--lu-font-display);
+  font-weight: var(--lu-display-weight);
+  letter-spacing: var(--lu-display-spacing);
+  line-height: 1.15;
+}
+
+.lu-card {
+  background: var(--lu-surface);
+  border: var(--lu-border-w) solid var(--lu-line);
+  border-radius: var(--lu-radius);
+  box-shadow: var(--lu-card-shadow);
+  padding: 14px;
+}
+
+.lu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 18px;
+  font-family: var(--lu-font-display);
+  font-weight: var(--lu-display-weight);
+  font-size: 16px;
+  color: var(--lu-ink);
+  background: var(--lu-surface-2);
+  border: var(--lu-border-w) solid var(--lu-btn-line);
+  border-radius: var(--lu-radius-btn);
+  box-shadow: 0 var(--lu-lip) 0 var(--lu-btn-lip);
+  margin-bottom: var(--lu-lip);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
+}
+.lu-btn:active:not(:disabled) {
+  transform: translateY(var(--lu-lip));
+  box-shadow: 0 0 0 var(--lu-btn-lip);
+}
+.lu-btn:disabled {
+  opacity: 0.55;
+}
+.lu-btn-primary {
+  background: var(--lu-accent);
+  color: var(--lu-accent-ink);
+  border-color: var(--lu-accent-lip);
+  --lu-btn-lip: var(--lu-accent-lip);
+}
+
+.lu-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-family: var(--lu-font-display);
+  font-weight: var(--lu-display-weight);
+  font-size: 14px;
+  color: var(--lu-ink);
+  background: var(--lu-surface);
+  border: var(--lu-border-w) solid var(--lu-line);
+  border-radius: 999px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease-out;
+}
+html[data-look="c"] .lu-chip {
+  border-radius: 4px;
+}
+.lu-chip:active {
+  transform: scale(0.95);
+}
+
+/* A destination tile: icon badge + label. */
+.lu-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 60px;
+  padding: 8px 10px;
+  color: var(--lu-ink);
+  background: var(--lu-surface);
+  border: var(--lu-border-w) solid var(--lu-line);
+  border-radius: var(--lu-radius-btn);
+  box-shadow: 0 var(--lu-lip) 0 var(--lu-btn-lip);
+  margin-bottom: var(--lu-lip);
+  font-family: var(--lu-font-display);
+  font-weight: var(--lu-display-weight);
+  font-size: 15px;
+  line-height: 1.15;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out;
+}
+.lu-tile:active {
+  transform: translateY(var(--lu-lip));
+  box-shadow: 0 0 0 var(--lu-btn-lip);
+}
+.lu-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: calc(var(--lu-radius-btn) - 4px);
+  color: var(--tone-ink, var(--lu-accent-ink));
+  background: var(--tone, var(--lu-accent));
+}
+html[data-look="b"] .lu-badge {
+  border: 2px solid var(--lu-line);
+}
+
+/* Tones for icon badges: one hue per destination, tuned per look. */
+.tone-amber { --tone: #ffb547; --tone-ink: #3a2206; }
+.tone-coral { --tone: #ff8a7a; --tone-ink: #3d0f08; }
+.tone-mint { --tone: #6fe3b4; --tone-ink: #06301f; }
+.tone-sky { --tone: #8fd3ff; --tone-ink: #062a45; }
+.tone-grape { --tone: #b79bff; --tone-ink: #1e0b52; }
+.tone-rose { --tone: #ff9ecb; --tone-ink: #4a0b2a; }
+.tone-sun { --tone: #ffe066; --tone-ink: #3b2c00; }
+.tone-leaf { --tone: #a6e36b; --tone-ink: #1c3305; }
+
+.lu-progress {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--lu-surface-2);
+  border: var(--lu-border-w) solid var(--lu-line);
+  overflow: hidden;
+}
+.lu-progress > i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  background: var(--lu-good);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+html[data-look="c"] .lu-progress {
+  border-radius: 0;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes lu-pop {
+  0% { transform: scale(0.6); opacity: 0; }
+  60% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes lu-rise {
+  0% { transform: translateY(0) scale(0.8); opacity: 0; }
+  20% { transform: translateY(-8px) scale(1.15); opacity: 1; }
+  100% { transform: translateY(-34px) scale(1); opacity: 0; }
+}
+@keyframes lu-enter {
+  from { transform: translateY(10px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes lu-twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes lu-flicker {
+  0%, 100% { transform: scale(1, 1); }
+  30% { transform: scale(0.94, 1.08); }
+  60% { transform: scale(1.05, 0.95); }
+}
+@keyframes lu-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.85; }
+}
+@keyframes lu-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(1100%); }
+}
+@keyframes lu-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes lu-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes lu-wave {
+  0%, 100% { transform: skewY(-4deg) scaleX(1); }
+  50% { transform: skewY(4deg) scaleX(0.94); }
+}
+@keyframes lu-step {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes lu-hop {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(0) scale(1.12, 0.86); }
+  45% { transform: translateY(-16px) scale(0.94, 1.08); }
+  80% { transform: translateY(0) scale(1.06, 0.94); }
+}
+@keyframes lu-firefly {
+  0%, 100% { transform: translate(0, 0); opacity: 0.2; }
+  25% { transform: translate(10px, -8px); opacity: 1; }
+  50% { transform: translate(18px, 2px); opacity: 0.4; }
+  75% { transform: translate(6px, 8px); opacity: 1; }
+}
+
+.lu-pop { animation: lu-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.lu-rise { animation: lu-rise 0.9s ease-out both; }
+.lu-enter { animation: lu-enter 0.35s ease-out both; }
+
+/* Moving pieces of a scene (see components/room/scenes.tsx). */
+.sc-twinkle { animation: lu-twinkle 3s ease-in-out infinite; }
+.sc-blink { animation: lu-twinkle 2.4s steps(2, jump-none) infinite; }
+.sc-flicker { transform-origin: 50% 100%; animation: lu-flicker 0.9s ease-in-out infinite; }
+.sc-glow { animation: lu-glow 2.2s ease-in-out infinite; }
+.sc-drift { animation: lu-drift 60s linear infinite; }
+.sc-spin { animation: lu-spin 40s linear infinite; }
+.sc-float { animation: lu-float 4s ease-in-out infinite; }
+.sc-float-step { animation: lu-float 2s steps(3, jump-none) infinite; }
+.sc-wave { transform-origin: 0 50%; animation: lu-wave 2.6s ease-in-out infinite; }
+.sc-firefly { animation: lu-firefly 7s ease-in-out infinite; }
+
+.lu-walk { animation: lu-step 0.36s steps(2, jump-none) infinite; }
+.lu-hop { animation: lu-hop 0.5s ease-out; }
+
+/* Scenes stop animating while off screen (class set by the scene component). */
+.lu-scene.is-paused *,
+.lu-scene.is-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lu-scene *,
+  .lu-pop,
+  .lu-rise,
+  .lu-enter,
+  .lu-walk,
+  .lu-hop {
+    animation: none !important;
+  }
+  .lu-btn,
+  .lu-tile,
+  .lu-chip,
+  .lu-progress > i {
+    transition: none;
+  }
+}

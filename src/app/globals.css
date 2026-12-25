@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./looks.css";
 
 :root {
   --background: #ffffff;
@@ -10,6 +11,19 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Look tokens as colour utilities: bg-lu-surface, text-lu-dim, border-lu-line … */
+  --color-lu-bg: var(--lu-bg);
+  --color-lu-surface: var(--lu-surface);
+  --color-lu-surface-2: var(--lu-surface-2);
+  --color-lu-line: var(--lu-line);
+  --color-lu-ink: var(--lu-ink);
+  --color-lu-dim: var(--lu-dim);
+  --color-lu-accent: var(--lu-accent);
+  --color-lu-accent-ink: var(--lu-accent-ink);
+  --color-lu-accent-2: var(--lu-accent-2);
+  --color-lu-good: var(--lu-good);
+  --color-lu-bad: var(--lu-bad);
+  --color-lu-gem: var(--lu-gem);
 }
 
 @media (prefers-color-scheme: dark) {
