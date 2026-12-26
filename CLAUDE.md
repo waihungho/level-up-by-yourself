@@ -129,14 +129,24 @@ pnpm daily-growth
 - Never write stats with `getSupabase()` (the anon client): it fails since 017.
 - `018_server_summon_tasks.sql` (additive) + `019_lock_player_writes.sql` (apply after deploying): summons go through `/api/summon` (`src/lib/summon-service.ts`; stats rolled server-side; free summon = 7-day cooldown checked under a row lock; paid = 0.1 SOL verified on-chain with memo `levelup:summon:<wallet>`, signature recorded once in `levelup_summon_payments`), daily tasks through `/api/tasks/complete` (`levelup_complete_task`, once per task per UTC day). 019 removes anon UPDATE on players, anon INSERT on agents / task completions / battle logs / growth logs, and anon EXECUTE on `levelup_summon_agent`, `increment_ability_score`, `levelup_pvp_increment`. The browser may still create its player row and log Seeker tasks.
 - Agent names are unique game-wide (`levelup_agents_name_key`): `/api/summon` answers 409 `name_taken`, and the whole summon (payment record included) rolls back, so the player can retry with the same payment.
-- Still open: no API verifies wallet ownership. Routes trust the `walletAddress` in the request, so anyone can act as any player (within the game's rules). Fixing it needs wallet-signed sessions.
+- While the sign-in switch is at `count`, routes still trust the `walletAddress` in the request, so anyone can act as any player (within the game's rules). See "Sign-in".
 - Migrations can be applied from this machine through the Supabase Management API with the CLI's login token (project `zfkfzttxgnbpgxvaxwxu`, shared with save-the-big-frog; this game's tables use the `levelup_` prefix).
 
 ## Sign-in try
 
-- One question: can a player with today's phone app on a Seeker sign in once a month? Page `/sign-in-test`, reached by five quick taps on the version text of the start page (`VersionText`); nothing links to it. **No other route asks for the pass yet.**
+- One question: can a player with today's phone app on a Seeker sign in once a month? Page `/sign-in-test`, reached by five quick taps on the version text of the start page (`VersionText`); nothing links to it. The game itself uses the same pass, see "Sign-in" below.
 - Code: `src/lib/sign-in/*` (`flow.ts` + `messages.ts` + `transaction.ts` page side; `service.ts`, `chain.ts`, `tokens.ts`, `http.ts` server side), routes `/api/sign-in/{start,finish,session}`, `useSignInTry`, `SignInTry`. No table.
 - `SIGN_IN_SECRET` (server only, 32+ characters) signs the number and the pass. Missing or short: "not set up yet". A new value ends all passes.
 - Two ways: wallets with `signMessage` sign a text; the phone app sends 1 lamport from the wallet to itself with memo `levelup:signin:<number>`, and the server finds it on Solana (by signature, or by memo when the app stays silent).
 - The memo is public. The page makes a secret, sends only its hash first, and gives the secret with the last request; never give a pass without checking it. `checkSignInTx` refuses every instruction except fee settings, the self-transfer and the memo.
-- The pass is the cookie `__Host-levelup_pass` (HttpOnly, Secure, Lax, 30 days) with wallet and end date. Signing out only removes the cookie: there is no list of passes to cancel one.
+- The pass is the cookie `__Host-levelup_pass` (HttpOnly, Secure, Lax, 30 days) with wallet and end date. Signing out only removes the cookie; `passes_from` (below) ends all passes of a wallet.
+
+## Sign-in (the 15 routes that save)
+
+- Every route that saves for a wallet calls `walletFor(req, body.walletAddress, "<route>")` (`src/lib/sign-in/gate.ts`) before its service and returns `refused` when it is there. A new saving route needs an entry in `STEP_OF` (`steps.ts`), a row in `gate.test.ts`, and `savingFetch` on the page.
+- The switch is the table `levelup_sign_in_switch`, one row per step (`gems`, `agents`, `squad`, `daily`, `fights`): `count` (believes the request, only counts), `protect` (a wallet that signed in once needs its pass; a pass for another wallet is refused), `only` (no pass, no saving). Read at most every 20 s; unreadable = last known, else `count`. Trouble in the gate never keeps a player out.
+- Never refused, only counted: `battle/turn` (a running fight may end) and a summon with a payment signature.
+- Apply `020_sign_in.sql` (additive, before or after deploying; without it every step is at `count` and nothing is counted). Tables: `levelup_sign_in_wallets` (signed in once, `passes_from`), `levelup_sign_in_switch`, `levelup_sign_in_counts` (one row per UTC day and route, written after the answer through `levelup_sign_in_count`).
+- Page: `savingFetch(wallet, url, init, ask)` (`src/lib/sign-in/ask.ts`) asks first when needed, then the request goes on by itself. Leave `ask` out for things that run by themselves, running fights and payments already made. `SignInHost` (layout) loads `SignInSheet` only when a question opens. "Not now" is kept for the player's day. `SignInAccount` is the card on Home.
+- Cherry: its frame gets no cookie from us. `/api/cherry/session` turns the verified launch token into the same kind of pass for 12 hours; the page keeps it in memory and sends it as `x-levelup-pass`. It is not noted as a sign-in, so it never makes "protect" stricter for that wallet.
+- In tests, `src/test/setup.ts` takes the question away; tests of the question use `vi.unmock("@/lib/sign-in/ask")`.

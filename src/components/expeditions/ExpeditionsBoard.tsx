@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { EXPEDITION_DURATIONS, EXPEDITION_REWARDS, MAX_ACTIVE, type ExpeditionDuration } from "@/lib/expeditions/catalog";
 import { announceGemBalance, postJson } from "@/lib/shop-client";
+import { SIGN_IN_FIRST } from "@/lib/sign-in/ask";
 import { ExpeditionAgentList } from "./ExpeditionAgentList";
 import { ExpeditionSlot } from "./ExpeditionSlot";
 import { RewardReveal } from "./RewardReveal";
@@ -14,6 +15,7 @@ const ERRORS: Record<string, string> = {
   not_found: "That expedition no longer exists.",
   invalid_duration: "Pick 4h, 8h or 12h.",
   network: "Network error. Please try again.",
+  sign_in: SIGN_IN_FIRST,
 };
 const GENERIC_ERROR = "Something went wrong. Please try again.";
 
@@ -78,7 +80,7 @@ export function ExpeditionsBoard({ walletAddress, onRewardsChanged, retryDelayMs
     setStarting(true);
     setError(null);
     try {
-      const res = await postJson("/api/expeditions/start", { walletAddress, agentId: agent.id, duration }, retryDelayMs);
+      const res = await postJson("/api/expeditions/start", { walletAddress, agentId: agent.id, duration }, { step: "squad", about: "other", label: `Send ${agent.name} away for ${duration}h` }, retryDelayMs);
       // agent_away after a lost response means our own retried start already went through: the refresh shows it.
       if (!res.ok && res.data.error !== "agent_away") setError(ERRORS[res.data.error as string] ?? GENERIC_ERROR);
     } catch {
@@ -92,7 +94,7 @@ export function ExpeditionsBoard({ walletAddress, onRewardsChanged, retryDelayMs
     setClaimingIds((s) => new Set(s).add(expedition.id));
     setError(null);
     try {
-      const res = await postJson("/api/expeditions/claim", { walletAddress, expeditionId: expedition.id }, retryDelayMs);
+      const res = await postJson("/api/expeditions/claim", { walletAddress, expeditionId: expedition.id }, { step: "squad", about: "other", label: "Claim the rewards" }, retryDelayMs);
       if (res.ok) {
         if (typeof res.data.balance === "number") announceGemBalance(res.data.balance);
         setReveal({ agentName: agentsById.get(expedition.agentId)?.name ?? "Your agent", granted: res.data.granted as ExpeditionGrant });

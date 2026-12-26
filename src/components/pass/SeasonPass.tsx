@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { announceGemBalance } from "@/lib/shop-client";
+import { savingFetch, SIGN_IN_FIRST, type Ask } from "@/lib/sign-in/ask";
 import { inClaimAll, replacesTitle, unclaimed, type PassClaimBody, type PassReward, type PassTrack, type PassViewBody } from "@/lib/pass/rewards";
 import { PassTierList } from "./PassTierList";
 import { PremiumUnlock, type PassMessage } from "./PremiumUnlock";
@@ -16,7 +17,9 @@ const PASS_ERRORS: Record<string, string> = {
   premium_required: "Unlock Premium to claim premium rewards.",
   not_owner: "Connect the wallet that owns this account.",
   network: "Network error. Please try again.",
+  sign_in: SIGN_IN_FIRST,
 };
+const CLAIM: Ask = { step: "daily", about: "other", label: "Claim your rewards" };
 
 const DAY_MS = 86_400_000;
 
@@ -37,8 +40,8 @@ function claimedText(claimed: { reward: PassReward }[]): string {
   return parts.join(", ");
 }
 
-async function postPass<T>(url: string, body: unknown): Promise<{ ok: boolean; data: Partial<T> & { error?: string } }> {
-  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+async function postPass<T>(url: string, body: { walletAddress: string } & Record<string, unknown>, ask?: Ask): Promise<{ ok: boolean; data: Partial<T> & { error?: string } }> {
+  const res = await savingFetch(body.walletAddress, url, { method: "POST", body: JSON.stringify(body) }, ask);
   const data: Partial<T> & { error?: string } = await res.json();
   return { ok: res.ok, data };
 }
@@ -97,7 +100,7 @@ export function SeasonPass({ walletAddress, pay, retryDelayMs }: SeasonPassProps
     setBusy(true);
     setMessage(null);
     try {
-      const { ok, data } = await postPass<PassClaimBody>("/api/pass/claim", { walletAddress, ...body });
+      const { ok, data } = await postPass<PassClaimBody>("/api/pass/claim", { walletAddress, ...body }, CLAIM);
       if (typeof data.balance === "number") announceGemBalance(data.balance);
       if (ok) {
         const got = data.claimed ?? [];
@@ -119,7 +122,7 @@ export function SeasonPass({ walletAddress, pay, retryDelayMs }: SeasonPassProps
     setMessage(null);
     try {
       const { ok, data } = await postPass<{ awarded: number; streak: number }>("/api/pass/checkin", { walletAddress });
-      if (!ok) throw new Error(data.error);
+      if (!ok) return setMessage({ ok: false, text: PASS_ERRORS[data.error ?? ""] ?? PASS_ERRORS.network });
       const awarded = data.awarded ?? 0;
       setMessage({ ok: true, text: awarded > 0 ? `+${awarded} XP · ${data.streak}-day streak` : "Already checked in today." });
     } catch {

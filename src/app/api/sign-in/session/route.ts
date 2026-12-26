@@ -1,13 +1,14 @@
 import type { NextRequest } from "next/server";
+import { standing } from "@/lib/sign-in/gate";
 import { fromOtherSite, PASS_COOKIE, passCookieOptions, refusal, reply } from "@/lib/sign-in/http";
 import type { SessionResponse } from "@/lib/sign-in/shared";
-import { readPass, signInSecret } from "@/lib/sign-in/tokens";
+import { signInSecret } from "@/lib/sign-in/tokens";
 
-/** Whose pass this browser holds, if any. */
+/** Whose pass this browser holds, if any, and with `?wallet=` where that wallet would be refused without a new sign-in. */
 export async function GET(req: NextRequest) {
   const secret = signInSecret();
-  const pass = secret ? readPass(secret, req.cookies.get(PASS_COOKIE)?.value, Date.now()) : null;
-  return reply({ ready: secret !== null, pass } satisfies SessionResponse);
+  const now = secret ? await standing(req, secret, req.nextUrl.searchParams.get("wallet")) : { pass: null, refuses: [] };
+  return reply({ ready: secret !== null, ...now } satisfies SessionResponse);
 }
 
 /** Signs out. */

@@ -9,7 +9,7 @@ import { useUnifiedWallet } from "@/hooks/useUnifiedWallet";
 import { PixelSprite } from "@/components/PixelSprite";
 import { isShiny } from "@/lib/shiny";
 import { TacticalBattle } from "@/components/TacticalBattle";
-import { GENERIC_START_ERROR, NETWORK_ERROR, postStart } from "@/lib/battle-client";
+import { GENERIC_START_ERROR, NETWORK_ERROR, postStart, SIGN_IN_FIRST } from "@/lib/battle-client";
 import { rechargeMemo } from "@/lib/payment-memos";
 import { SquadArena } from "@/components/SquadArena";
 import { GemChip } from "@/components/GemChip";
@@ -53,12 +53,14 @@ interface TacticalSession {
 const TRAINING_ERRORS: Record<string, string> = {
   fight_limit_reached: "One of these agents has no fights left today.",
   network: NETWORK_ERROR,
+  sign_in: SIGN_IN_FIRST,
 };
 
 const PVP_ERRORS: Record<string, string> = {
   fight_limit_reached: "Your agent has used all its PvP fights today. Get a PvP Refill in the 💎 Shop.",
   no_opponent: "No opponents available yet. Check back soon!",
   network: NETWORK_ERROR,
+  sign_in: SIGN_IN_FIRST,
 };
 
 function getTotalHp(agent: AgentWithDimensions): number {
@@ -144,7 +146,7 @@ export default function BattlePage() {
 
     setStarting(true);
     setTrainingError(null);
-    const result = await postStart<TacticalSession>({ mode: "training", agentId: atkId, opponentAgentId: defId, walletAddress: publicKey.toBase58() });
+    const result = await postStart<TacticalSession>({ mode: "training", agentId: atkId, opponentAgentId: defId, walletAddress: publicKey.toBase58() }, "Training Battle");
     setStarting(false);
     if (!result.ok) {
       setTrainingError(TRAINING_ERRORS[result.error] ?? GENERIC_START_ERROR);
@@ -185,7 +187,7 @@ export default function BattlePage() {
     if (!selectedId || !publicKey) return;
     setPvpLoading(true);
     setPvpError(null);
-    const result = await postStart<TacticalSession>({ mode: "pvp", agentId: selectedId, walletAddress: publicKey.toBase58() });
+    const result = await postStart<TacticalSession>({ mode: "pvp", agentId: selectedId, walletAddress: publicKey.toBase58() }, "PvP Battle ⚔");
     setPvpLoading(false);
     if (!result.ok) {
       setPvpError(PVP_ERRORS[result.error] ?? GENERIC_START_ERROR);

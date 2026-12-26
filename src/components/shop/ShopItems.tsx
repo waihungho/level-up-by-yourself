@@ -39,16 +39,22 @@ export function ShopItems({ items, balance, agents, walletAddress, onBalance, re
     setPicking(null);
     setBusy(true);
     setToast(null);
+    const agentName = agents.find((a) => a.id === agentId)?.name;
+    const what = `${item.name}${agentName ? ` → ${agentName}` : ""}`;
     try {
-      const res = await postJson("/api/shop/buy", { walletAddress, itemId: item.id, agentId, purchaseId: newPurchaseId() }, retryDelayMs);
+      const res = await postJson(
+        "/api/shop/buy",
+        { walletAddress, itemId: item.id, agentId, purchaseId: newPurchaseId() },
+        { step: "gems", about: "buy", label: `${what} · 💎 ${item.price}` },
+        retryDelayMs
+      );
       const data = res.data;
       if (typeof data.balance === "number") onBalance(data.balance);
       if (!res.ok) {
         setToast({ ok: false, text: SHOP_ERRORS[data.error as string] ?? "Purchase failed. Please try again." });
         return;
       }
-      const agentName = agents.find((a) => a.id === agentId)?.name;
-      setToast({ ok: true, text: `${item.name}${agentName ? ` → ${agentName}` : ""}: ${data.effect ?? "done"}` });
+      setToast({ ok: true, text: `${what}: ${data.effect ?? "done"}` });
     } catch {
       setToast({ ok: false, text: SHOP_ERRORS.network });
     } finally {

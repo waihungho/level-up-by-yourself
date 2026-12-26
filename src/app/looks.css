@@ -263,6 +263,84 @@ main a[class*="bg-"]:active {
   background: var(--tone, var(--lu-accent));
 }
 
+/* The sign-in question: a card at the bottom of the screen, over everything. */
+.lu-shade {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(5, 8, 22, 0.76);
+  color: var(--lu-ink);
+  font-family: var(--lu-font-body);
+}
+.lu-sheet {
+  width: 100%;
+  max-width: 28rem;
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 18px;
+  border-color: var(--lu-accent-2);
+  outline: none;
+  animation: lu-sheet 0.2s ease-out;
+}
+.lu-sheet-say {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 16px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.lu-sheet-say p + p {
+  color: var(--lu-dim);
+  font-size: 16px;
+}
+.lu-sheet-say .lu-sheet-tick {
+  display: flex;
+  gap: 10px;
+  color: var(--lu-ink);
+}
+.lu-sheet-tick > span {
+  flex: none;
+  margin-top: 1px;
+}
+.lu-sheet-next {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  margin-bottom: 16px;
+  background: var(--lu-surface-2);
+  border-radius: 4px;
+}
+.lu-sheet-quiet {
+  min-height: 48px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.lu-toast {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  /* Below the game's windows (50), and never in the way of a tap. */
+  z-index: 45;
+  pointer-events: none;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 12px 14px;
+  font-family: var(--lu-font-body);
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--lu-ink);
+  background: var(--lu-surface-2);
+  border: var(--lu-border-w) solid var(--lu-good);
+  border-radius: var(--lu-radius);
+  box-shadow: var(--lu-card-shadow);
+}
+
 /* A small coloured label (role, tier). */
 .lu-tag {
   display: inline-block;
@@ -315,6 +393,10 @@ main a[class*="bg-"]:active {
 @keyframes lu-enter {
   from { transform: translateY(10px); opacity: 0; }
   to { transform: translateY(0); opacity: 1; }
+}
+@keyframes lu-sheet {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: none; opacity: 1; }
 }
 @keyframes lu-twinkle {
   0%, 100% { opacity: 0.25; }
@@ -390,6 +472,7 @@ main a[class*="bg-"]:active {
   .lu-pop,
   .lu-rise,
   .lu-enter,
+  .lu-sheet,
   .lu-walk,
   .lu-idle,
   .lu-hop {

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { TacticalBattle } from "@/components/TacticalBattle";
 import { DIMENSIONS } from "@/lib/constants";
-import { GENERIC_START_ERROR, NETWORK_ERROR, postStart } from "@/lib/battle-client";
+import { GENERIC_START_ERROR, NETWORK_ERROR, postStart, SIGN_IN_FIRST } from "@/lib/battle-client";
 import { announceGemBalance } from "@/lib/shop-client";
 import type { StageEnemy, StageReward } from "@/lib/story/catalog";
 import type { TacticalState } from "@/lib/tactical/types";
@@ -44,6 +44,7 @@ const START_ERRORS: Record<string, string> = {
   stage_locked: "That stage is locked. Clear the one before it first.",
   not_owner: "Pick one of your own agents.",
   network: NETWORK_ERROR,
+  sign_in: SIGN_IN_FIRST,
 };
 
 function daysLeft(iso: string): string {
@@ -116,7 +117,7 @@ export function StoryBoard({ walletAddress, onRewards }: { walletAddress: string
     setBusy(true);
     setError(null);
     setResult(null);
-    const r = await postStart<Omit<Fight, "stage">>({ mode: "story", walletAddress, agentId, stageId: stage.id });
+    const r = await postStart<Omit<Fight, "stage">>({ mode: "story", walletAddress, agentId, stageId: stage.id }, stage.title);
     setBusy(false);
     if (!r.ok) return setError(START_ERRORS[r.error] ?? GENERIC_START_ERROR);
     setFight({ ...r.data, stage });

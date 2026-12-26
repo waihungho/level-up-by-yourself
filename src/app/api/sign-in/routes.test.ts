@@ -41,7 +41,7 @@ describe("/api/sign-in", () => {
 
     const back = await session(request("/api/sign-in/session", { method: "GET", headers: { cookie: `${COOKIE}=${res.cookies.get(COOKIE)!.value}` } }));
     expect(back.headers.get("cache-control")).toBe("no-store");
-    expect(await back.json()).toEqual({ ready: true, pass: { wallet, until: expect.any(Number) } });
+    expect(await back.json()).toEqual({ ready: true, pass: { wallet, until: expect.any(Number) }, refuses: [] });
   });
 
   it("sets no cookie when the signature is wrong", async () => {
@@ -65,7 +65,7 @@ describe("/api/sign-in", () => {
   it("says that it is not set up when the setting is missing or too short", async () => {
     for (const value of ["", "short"]) {
       vi.stubEnv("SIGN_IN_SECRET", value);
-      expect(await (await session(request("/api/sign-in/session", { method: "GET", headers: { cookie: `${COOKIE}=x.y` } }))).json()).toEqual({ ready: false, pass: null });
+      expect(await (await session(request("/api/sign-in/session", { method: "GET", headers: { cookie: `${COOKIE}=x.y` } }))).json()).toEqual({ ready: false, pass: null, refuses: [] });
       const res = await start(request("/api/sign-in/start", { body: { wallet, secretHash: sha256("page") } }));
       expect([res.status, await res.json()]).toEqual([503, { error: "not_set_up" }]);
     }

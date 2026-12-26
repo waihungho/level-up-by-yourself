@@ -6,7 +6,7 @@ import { PixelSprite } from "@/components/PixelSprite";
 import { isShiny } from "@/lib/shiny";
 import { SquadBattle, type SquadResult } from "@/components/SquadBattle";
 import { synergyLabel } from "@/components/tactical/synergyLabel";
-import { GENERIC_START_ERROR, NETWORK_ERROR, postStart } from "@/lib/battle-client";
+import { GENERIC_START_ERROR, NETWORK_ERROR, postStart, SIGN_IN_FIRST } from "@/lib/battle-client";
 import { DIMENSIONS } from "@/lib/constants";
 import type { SquadStats } from "@/lib/squads-read";
 import type { Synergy, SquadState } from "@/lib/tactical/squad";
@@ -33,6 +33,7 @@ const START_ERRORS: Record<string, string> = {
   squad_limit_reached: "You've used both squad battles today.",
   no_opponent: "No rival squads available yet. Check back soon!",
   network: NETWORK_ERROR,
+  sign_in: SIGN_IN_FIRST,
 };
 
 function dimName(id: string) {
@@ -63,7 +64,7 @@ export function SquadArena({ walletAddress, onAgentsChanged }: { walletAddress: 
   async function start() {
     setStarting(true);
     setError(null);
-    const result = await postStart<LiveSquadBattle>({ mode: "squad_pvp", walletAddress });
+    const result = await postStart<LiveSquadBattle>({ mode: "squad_pvp", walletAddress }, "Squad Battle");
     setStarting(false);
     if (!result.ok) {
       setError(START_ERRORS[result.error] ?? GENERIC_START_ERROR);

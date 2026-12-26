@@ -3,6 +3,8 @@
  * The flow is described in CLAUDE.md, "Sign-in try".
  */
 
+import type { Step } from "./steps";
+
 /** Wallets that can sign a text use "text"; the phone app can only sign and send a transaction. */
 export type SignInWay = "text" | "transaction";
 
@@ -55,12 +57,16 @@ export interface Pass {
   wallet: string;
   /** End of the pass, ms since 1970. */
   until: number;
+  /** When it was given; only in passes that are not for the usual 30 days. */
+  from?: number;
 }
 
 export interface SessionResponse {
   /** False while SIGN_IN_SECRET is missing on the server. */
   ready: boolean;
   pass: Pass | null;
+  /** The steps where the server would refuse the asked wallet without a new sign-in. */
+  refuses: Step[];
 }
 
 export type FinishResponse = { status: "ok"; pass: Pass } | { status: "pending" } | { error: ServerRefusal; detail?: string };

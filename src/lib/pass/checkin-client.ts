@@ -1,3 +1,4 @@
+import { savingFetch } from "@/lib/sign-in/ask";
 import { utcToday } from "@/lib/time";
 
 /* Client-side daily check-in: at most one request per UTC day per wallet on this device. */
@@ -14,11 +15,8 @@ export async function checkInOncePerDay(wallet: string): Promise<void> {
     // storage blocked: fall through, the server dedupes
   }
   try {
-    const res = await fetch("/api/pass/checkin", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ walletAddress: wallet }),
-    });
+    // Runs by itself, so it never asks the player to sign in.
+    const res = await savingFetch(wallet, "/api/pass/checkin", { method: "POST", body: JSON.stringify({ walletAddress: wallet }) });
     if (!res.ok) return;
     try {
       localStorage.setItem(key, today);

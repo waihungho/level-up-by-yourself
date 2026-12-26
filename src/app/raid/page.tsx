@@ -7,7 +7,7 @@ import { RaidRewards, TIER_ICON } from "@/components/RaidRewards";
 import { SquadBattle, type SquadResult } from "@/components/SquadBattle";
 import { useUnifiedWallet } from "@/hooks/useUnifiedWallet";
 import { useRaidLive } from "@/hooks/useRaidLive";
-import { GENERIC_START_ERROR, NETWORK_ERROR, postStart } from "@/lib/battle-client";
+import { GENERIC_START_ERROR, NETWORK_ERROR, postStart, SIGN_IN_FIRST } from "@/lib/battle-client";
 import { tierForRank } from "@/lib/raid/rewards";
 import { titleLabel } from "@/lib/shop/catalog";
 import type { RaidState } from "@/lib/raid/raid-engine";
@@ -25,6 +25,7 @@ const START_ERRORS: Record<string, string> = {
   raid_limit_reached: "You've used all 3 raid attempts today.",
   no_agents: "Summon an agent to join the raid.",
   network: NETWORK_ERROR,
+  sign_in: SIGN_IN_FIRST,
 };
 
 function untilNextMonday(now: Date): string {
@@ -80,7 +81,7 @@ export default function RaidPage() {
     if (!wallet) return;
     setStarting(true);
     setStartError(null);
-    const res = await postStart<LiveAttempt>({ mode: "raid", walletAddress: wallet });
+    const res = await postStart<LiveAttempt>({ mode: "raid", walletAddress: wallet }, "Raid the boss");
     setStarting(false);
     if (!res.ok) {
       setStartError(START_ERRORS[res.error] ?? GENERIC_START_ERROR);

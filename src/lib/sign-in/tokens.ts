@@ -69,13 +69,16 @@ export function readChallenge(secret: string, token: string): Challenge | null {
 /** The number the wallet signs: a hash of the whole challenge, so it stands for wallet, secret, site and time. */
 export const numberOf = (challengeToken: string): string => sha256(challengeToken);
 
-export function issuePass(secret: string, wallet: string, now: number): { token: string; pass: Pass } {
-  const pass: Pass = { wallet, until: now + PASS_TTL_MS };
+/** A pass for the usual 30 days, or for a shorter `ttl`; the short one says itself when it was given. */
+export function issuePass(secret: string, wallet: string, now: number, ttl = PASS_TTL_MS): { token: string; pass: Pass } {
+  const pass: Pass = { wallet, until: now + ttl, ...(ttl !== PASS_TTL_MS && { from: now }) };
   return { token: seal(secret, "pass", pass), pass };
 }
+
+export const issuedAt = (pass: Pass): number => pass.from ?? pass.until - PASS_TTL_MS;
 
 /** The pass in a cookie, or null when it is missing, changed or over. */
 export function readPass(secret: string, token: string | undefined, now: number): Pass | null {
   const pass = token ? (open(secret, "pass", token) as Pass | null) : null;
-  return pass && now < pass.until ? { wallet: pass.wallet, until: pass.until } : null;
+  return pass && now < pass.until ? pass : null;
 }

@@ -16,6 +16,7 @@ import { EventBanner } from "@/components/EventBanner";
 import { GemChip } from "@/components/GemChip";
 import { checkInOncePerDay } from "@/lib/pass/checkin-client";
 import { CherryLegalLinks } from "@/components/CherryLegalLinks";
+import { SignInAccount } from "@/components/sign-in/SignInAccount";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { Burst } from "@/components/ui/Burst";
 import { Loading } from "@/components/ui/Loading";
@@ -223,6 +224,8 @@ export default function Dashboard() {
           </Link>
         ))}
       </nav>
+
+      <SignInAccount wallet={player.walletAddress} />
 
       {connected && (
         <section className="lu-card mt-5 text-center">

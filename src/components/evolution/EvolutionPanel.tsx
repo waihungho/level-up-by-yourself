@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { EVOLUTION_BONUS, EVOLUTIONS, EVOLVE_AT, evolutionPath, evolutionProgress, SIGNATURE_AT, SIGNATURE_MULT, signatureMove } from "@/lib/evolution";
+import { savingFetch, SIGN_IN_FIRST } from "@/lib/sign-in/ask";
 import { ROLE_CATEGORY } from "@/lib/tactical/constants";
 import type { AgentWithDimensions } from "@/lib/types";
 
@@ -8,6 +9,7 @@ const ERRORS: Record<string, string> = {
   not_ready: `Not ready yet: the role category must average ${EVOLVE_AT}.`,
   already_evolved: "This agent has already evolved.",
   not_owner: "Only the owner can evolve this agent.",
+  sign_in: SIGN_IN_FIRST,
 };
 
 interface EvolutionPanelProps {
@@ -42,11 +44,9 @@ export function EvolutionPanel({ agent, walletAddress }: EvolutionPanelProps) {
     setBusy(true);
     setError(null);
     try {
-      const res = await fetch(`/api/agents/${agent.id}/evolution`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ walletAddress, path: id }),
-      });
+      const label = `${agent.name} → ${evolutionPath(agent.role, id)?.name ?? "Evolve"}`;
+      const init = { method: "POST", body: JSON.stringify({ walletAddress, path: id }) };
+      const res = await savingFetch(walletAddress, `/api/agents/${agent.id}/evolution`, init, { step: "agents", about: "other", label });
       const data = await res.json().catch(() => ({}));
       if (res.ok) setPath(data.path);
       else setError(ERRORS[data.error] ?? "Something went wrong. Please try again.");

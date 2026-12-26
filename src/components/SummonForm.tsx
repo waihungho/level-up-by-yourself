@@ -8,6 +8,7 @@ import { generateInitialDimensions, generateSpriteSeed } from "@/lib/agent-init"
 import { summonAgent } from "@/lib/db";
 import { createPaymentTransaction, confirmTransaction } from "@/lib/sol-payment";
 import { ROLE_WEIGHTS, SUMMON_COOLDOWN_DAYS, SUMMON_COST_SOL } from "@/lib/constants";
+import { savingFetch, SIGN_IN_FIRST } from "@/lib/sign-in/ask";
 import { summonMemo } from "@/lib/payment-memos";
 import { isSupabaseConfigured } from "@/lib/supabase";
 import { isShiny, SHINY_ODDS } from "@/lib/shiny";
@@ -55,6 +56,7 @@ const SUMMON_ERRORS: Record<string, string> = {
   invalid_fields: "Please fill in every field (name up to 30 characters).",
   invalid_role: "Please pick a role.",
   not_owner: "Your player profile wasn't found. Reconnect your wallet and try again.",
+  sign_in: SIGN_IN_FIRST,
 };
 
 const CATEGORY_ORDER: DimensionCategory[] = ["Mental", "Technical", "Social", "Physical", "Spiritual"];
@@ -119,19 +121,18 @@ export function SummonForm({ free = false }: { free?: boolean }) {
       let agent: Agent;
       if (isSupabaseConfigured) {
         // The server rolls the starting stats and checks the cooldown or the payment.
-        const res = await fetch("/api/summon", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            walletAddress: player.walletAddress,
-            name: name.trim(),
-            role,
-            roleTitle: roleTitle.trim(),
-            character: character.trim(),
-            objective: objective.trim(),
-            signature: free ? null : signature,
-          }),
+        const body = JSON.stringify({
+          walletAddress: player.walletAddress,
+          name: name.trim(),
+          role,
+          roleTitle: roleTitle.trim(),
+          character: character.trim(),
+          objective: objective.trim(),
+          signature: free ? null : signature,
         });
+        // A paid summon is already paid here, so nothing may stand in its way.
+        const ask = free ? ({ step: "agents", about: "other", label: `Summon ${name.trim()}` } as const) : undefined;
+        const res = await savingFetch(player.walletAddress, "/api/summon", { method: "POST", body }, ask);
         const data = await res.json().catch(() => ({}));
         if (!res.ok) throw new Error(SUMMON_ERRORS[data.error as string] ?? "Failed to summon agent. Please try again.");
         agent = data.agent as Agent;

@@ -38,7 +38,8 @@ export function EquipmentPanel({ agentId, role, gear, walletAddress, onUpgraded,
     setBusy(slot);
     setError(null);
     try {
-      const res = await postJson("/api/shop/gear", { walletAddress, agentId, slot, purchaseId: newPurchaseId() }, retryDelayMs);
+      const label = `${SLOT_INFO[slot].name} · 💎 ${gearUpgradeCost((gear[slot] ?? 0) + 1)}`;
+      const res = await postJson("/api/shop/gear", { walletAddress, agentId, slot, purchaseId: newPurchaseId() }, { step: "gems", about: "buy", label }, retryDelayMs);
       const data = res.data;
       if (!res.ok) {
         setError(data.error === "upgrade_conflict" ? "Someone upgraded this slot at the same time; you were refunded." : SHOP_ERRORS[data.error as string] ?? "Upgrade failed.");

@@ -5,6 +5,7 @@ import { WalletProvider } from "@/components/WalletProvider";
 import { UnifiedWalletProvider } from "@/hooks/useUnifiedWallet";
 import { GameProvider } from "@/components/GameProvider";
 import { NavBar } from "@/components/NavBar";
+import { SignInHost } from "@/components/sign-in/SignInHost";
 
 // Both fonts are under the SIL Open Font License and served by the game itself (src/fonts).
 const nunito = localFont({ src: "../fonts/nunito-latin.woff2", variable: "--font-nunito", weight: "400 900", display: "swap" });
@@ -38,6 +39,7 @@ export default function RootLayout({
             <GameProvider>
               {children}
               <NavBar />
+              <SignInHost />
             </GameProvider>
           </UnifiedWalletProvider>
         </WalletProvider>

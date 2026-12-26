@@ -1,9 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import bs58 from "bs58";
-import { useUnifiedWallet } from "@/hooks/useUnifiedWallet";
-import { readSession, runSignIn, signOut, SignInFailure, type FailureCode, type StepId } from "@/lib/sign-in/flow";
-import type { Pass, SignInWay } from "@/lib/sign-in/shared";
-import { buildSignInTransaction } from "@/lib/sign-in/transaction";
+import { useCallback, useEffect, useState } from "react";
+import { useSignInFlow } from "@/hooks/useSignInFlow";
+import { rememberPass } from "@/lib/sign-in/ask";
+import { readSession, signOut, SignInFailure, type FailureCode, type StepId } from "@/lib/sign-in/flow";
+import type { Pass } from "@/lib/sign-in/shared";
 
 export interface StepView {
   id: StepId;
@@ -47,9 +46,7 @@ const toFailure = (e: unknown): FailureView => {
 };
 
 export function useSignInTry() {
-  const { publicKey, signMessage, sendTransaction, connection } = useUnifiedWallet();
-  const wallet = publicKey?.toBase58() ?? null;
-  const way: SignInWay = signMessage ? "text" : "transaction";
+  const { wallet, way, run } = useSignInFlow();
 
   /** "loading" until the server has said whether this browser holds a pass. */
   const [server, setServer] = useState<"loading" | "ready" | "not_set_up" | "unknown">("loading");
@@ -59,11 +56,6 @@ export function useSignInTry() {
   const [steps, setSteps] = useState<StepView[]>([]);
   const [failure, setFailure] = useState<FailureView | null>(null);
   const [busy, setBusy] = useState(false);
-
-  const walletRef = useRef(wallet);
-  useEffect(() => {
-    walletRef.current = wallet;
-  }, [wallet]);
 
   const load = useCallback(async () => {
     try {
@@ -91,21 +83,10 @@ export function useSignInTry() {
     setSteps([]);
     markRunning(true);
     try {
-      const got = await runSignIn({
-        way,
-        wallet,
-        walletNow: () => walletRef.current,
-        signText: async (text) => bs58.encode(await signMessage!(new TextEncoder().encode(text))),
-        prepareTransaction: async (memo) => {
-          const tx = await buildSignInTransaction(connection, wallet, memo);
-          return () => sendTransaction(tx, connection);
-        },
-        onStep: (id, state, ms) =>
-          setSteps((all) => [...all.filter((s) => s.id !== id), { id, state, ms, startedAt: all.find((s) => s.id === id)?.startedAt ?? Date.now() }]),
-        fetch: (...args) => fetch(...args),
-        sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-        now: Date.now,
-      });
+      const got = await run(wallet, (id, state, ms) =>
+        setSteps((all) => [...all.filter((s) => s.id !== id), { id, state, ms, startedAt: all.find((s) => s.id === id)?.startedAt ?? Date.now() }])
+      );
+      rememberPass(got);
       setPass(got);
       setKept(false);
     } catch (e) {
@@ -121,6 +102,7 @@ export function useSignInTry() {
     setFailure(null);
     try {
       await signOut(fetch);
+      rememberPass(null);
       setPass(null);
       setSteps([]);
     } catch (e) {

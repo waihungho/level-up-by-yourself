@@ -8,6 +8,7 @@ import { PixelSprite } from "@/components/PixelSprite";
 import { isShiny } from "@/lib/shiny";
 import { synergyLabel } from "@/components/tactical/synergyLabel";
 import { useUnifiedWallet } from "@/hooks/useUnifiedWallet";
+import { savingFetch, SIGN_IN_FIRST } from "@/lib/sign-in/ask";
 import { SQUAD_SIZE } from "@/lib/tactical/constants";
 import { synergyFor } from "@/lib/tactical/squad";
 
@@ -58,12 +59,10 @@ export default function SquadBuilderPage() {
     if (!publicKey || !full) return;
     setSaving(true);
     try {
-      const res = await fetch("/api/squad", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ walletAddress: publicKey.toBase58(), agentIds: slots }),
-      });
-      setStatus(res.ok ? "Squad saved!" : "Couldn't save that squad.");
+      const wallet = publicKey.toBase58();
+      const init = { method: "PUT", body: JSON.stringify({ walletAddress: wallet, agentIds: slots }) };
+      const res = await savingFetch(wallet, "/api/squad", init, { step: "squad", about: "squad", label: "Save Squad" });
+      setStatus(res.ok ? "Squad saved!" : res.status === 401 ? SIGN_IN_FIRST : "Couldn't save that squad.");
     } catch {
       setStatus("Network error. Please try again.");
     } finally {

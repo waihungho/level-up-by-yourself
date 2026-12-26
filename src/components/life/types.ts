@@ -1,4 +1,5 @@
 import type { DimensionCategory } from "@/lib/types";
+import { savingFetch, SIGN_IN_FIRST, type Ask } from "@/lib/sign-in/ask";
 import type { SessionKind } from "@/lib/life/catalog";
 
 export interface LifeHabit {
@@ -51,6 +52,7 @@ export const LIFE_ERRORS: Record<string, string> = {
   not_owner: "Pick one of your own agents.",
   not_found: "That's no longer available. Refreshing…",
   network: "Network error. Please try again.",
+  sign_in: SIGN_IN_FIRST,
 };
 
 export const CATEGORY_COLOR: Record<DimensionCategory, string> = {
@@ -62,9 +64,9 @@ export const CATEGORY_COLOR: Record<DimensionCategory, string> = {
 };
 
 /** Sends JSON with any method; never throws (a network failure comes back as status 0). */
-export async function sendJson(method: "POST" | "PATCH" | "DELETE", url: string, body: unknown): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
+export async function sendJson(method: "POST" | "PATCH" | "DELETE", url: string, body: { walletAddress: string } & Record<string, unknown>, ask: Ask): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
   try {
-    const res = await fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const res = await savingFetch(body.walletAddress, url, { method, body: JSON.stringify(body) }, ask);
     return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) };
   } catch {
     return { ok: false, status: 0, data: { error: "network" } };

@@ -59,10 +59,10 @@ export function LifeBoard({ walletAddress, onGrowth }: LifeBoardProps) {
 
   /** Runs one request; shows the granted growth or the error, then reloads the view. */
   const act = useCallback(
-    async (method: "POST" | "PATCH" | "DELETE", url: string, body: Record<string, unknown>, success?: string) => {
+    async (method: "POST" | "PATCH" | "DELETE", url: string, body: Record<string, unknown>, label: string, success?: string) => {
       setBusy(true);
       setMessage(null);
-      const r = await sendJson(method, url, { walletAddress, ...body });
+      const r = await sendJson(method, url, { walletAddress, ...body }, { step: "daily", about: "other", label });
       if (r.ok) {
         const growth = r.data.growth as Record<string, number> | undefined;
         if (growth && Object.keys(growth).length) {
@@ -96,14 +96,14 @@ export function LifeBoard({ walletAddress, onGrowth }: LifeBoardProps) {
   if (!view) return <p className="font-mono text-sm text-gray-500">Loading…</p>;
   if (!view.agents.length) return <p className="font-mono text-sm text-gray-400">Summon an agent first. Your real-life progress grows it.</p>;
 
-  const onCheck = (h: LifeHabit) => act("POST", "/api/life/checkin", { agentId, kind: "habit", habitId: h.id });
-  const onQuest = (q: LifeQuestItem) => act("POST", "/api/life/checkin", { agentId, kind: "quest", questId: q.id });
-  const onSteps = (steps: number) => act("POST", "/api/life/checkin", { agentId, kind: "steps", steps });
-  const onAdd = (name: string, category: DimensionCategory) => act("POST", "/api/life/habits", { name, category }, "Habit added.");
-  const onRemove = (h: LifeHabit) => act("DELETE", "/api/life/habits", { habitId: h.id }, "Habit removed.");
-  const onStart = (kind: SessionKind) => act("POST", "/api/life/session", { agentId, kind });
-  const onFinish = () => act("PATCH", "/api/life/session", { sessionId: view.openSession?.id });
-  const onCancel = () => act("PATCH", "/api/life/session", { sessionId: view.openSession?.id, cancel: true }, "Session cancelled.");
+  const onCheck = (h: LifeHabit) => act("POST", "/api/life/checkin", { agentId, kind: "habit", habitId: h.id }, h.name);
+  const onQuest = (q: LifeQuestItem) => act("POST", "/api/life/checkin", { agentId, kind: "quest", questId: q.id }, q.text);
+  const onSteps = (steps: number) => act("POST", "/api/life/checkin", { agentId, kind: "steps", steps }, `${steps.toLocaleString("en-US")} steps`);
+  const onAdd = (name: string, category: DimensionCategory) => act("POST", "/api/life/habits", { name, category }, `New habit: ${name}`, "Habit added.");
+  const onRemove = (h: LifeHabit) => act("DELETE", "/api/life/habits", { habitId: h.id }, `Remove ${h.name}`, "Habit removed.");
+  const onStart = (kind: SessionKind) => act("POST", "/api/life/session", { agentId, kind }, "Start the session");
+  const onFinish = () => act("PATCH", "/api/life/session", { sessionId: view.openSession?.id }, "Finish the session");
+  const onCancel = () => act("PATCH", "/api/life/session", { sessionId: view.openSession?.id, cancel: true }, "Cancel the session", "Session cancelled.");
 
   return (
     <div className="space-y-4">

@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { savingFetch } from "@/lib/sign-in/ask";
 import type { TacticalRound } from "@/lib/tactical/types";
 
 const REFRESH_ATTEMPTS = 3;
@@ -66,11 +67,9 @@ export function useBattleTurns<S extends { round: number }>({ sessionId, walletA
       setBusy(true);
       setError(null);
       try {
-        const res = await fetch("/api/battle/turn", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ sessionId, walletAddress, round: state.round, action }),
-        });
+        // No sign-in question in the middle of a fight.
+        const init = { method: "POST", body: JSON.stringify({ sessionId, walletAddress, round: state.round, action }) };
+        const res = await savingFetch(walletAddress, "/api/battle/turn", init);
         const data = await res.json();
         if (res.status === 409 || res.status === 410) {
           await refresh();
